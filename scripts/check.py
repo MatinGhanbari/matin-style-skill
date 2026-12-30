@@ -17,6 +17,7 @@ else:
     if not 0 < len(fields.get("description", "")) <= 1024:
         errors.append("description must be 1-1024 characters")
 
+vendor = (skill / "vendor").resolve()
 seen, queue = set(), [skill / "SKILL.md"]
 while queue:
     page = queue.pop()
@@ -29,7 +30,9 @@ while queue:
             errors.append(f"{page.relative_to(skill)}: broken link {link}")
         elif target not in seen:
             seen.add(target)
-            queue.append(target)
+            # Vendored upstream skills keep their own links; check only that the entry file exists.
+            if vendor not in target.parents:
+                queue.append(target)
 
 for f in (skill / "references").rglob("*.md"):
     if f.resolve() not in seen:

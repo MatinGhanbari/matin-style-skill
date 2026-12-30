@@ -24,7 +24,7 @@ Do not open the other folders "just in case".
 
 ## Vendored skills
 
-Text copies of public skills live in `vendor/`, each with its `LICENSE` and `UPSTREAM.md`. Heavy assets were not copied; fetch them from upstream if needed.
+Text copies of public skills live in `vendor/`, each with its upstream LICENSE and an UPSTREAM file naming the source commit. Heavy assets were not copied; fetch them from upstream if needed.
 
 | Use for | Read |
 |---|---|
