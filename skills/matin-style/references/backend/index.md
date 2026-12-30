@@ -19,3 +19,5 @@ Backends can be in different languages. Read the file for the stack in use.
 - Store and transfer times in UTC, and convert to the user's time zone only for display. Why: mixed time zones cause silent off-by-hours bugs.
 - Give every outbound call (HTTP, database, queue) a timeout, and retry transient failures with exponential backoff, only for idempotent operations. Why: one slow dependency must not hang the service, and retries must not duplicate side effects.
 - Never swallow errors: handle each one, or log it with context and rethrow. Empty `catch` blocks are not allowed. Why: silent failures hide bugs until they become outages.
+- With an ORM, always filter, sort, and page in the database query, and select only the columns you need (for example with a projection). Never load whole tables or entities into memory to filter them in code. Why: moving unneeded data wastes memory, bandwidth, and database time.
+  Example: `db.Users.Where(u => u.IsActive).Select(u => new { u.Id, u.Name })`, not `db.Users.ToList().Where(...)`.
