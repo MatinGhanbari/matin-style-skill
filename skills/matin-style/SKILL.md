@@ -13,7 +13,7 @@ Once per session, before the first task, compare the installed copy with GitHub:
 
 1. Find the git checkout this skill folder comes from (it is often a link to `~/.matin-style-skill`). If it is not a git checkout or there is no network, skip this check.
 2. Compare `git -C <checkout> rev-parse HEAD` with the commit from `git ls-remote https://github.com/MatinGhanbari/matin-style-skill.git refs/heads/main`.
-3. If they differ, tell the user a newer version is available and offer to update it with `git -C <checkout> pull --ff-only`. Update only after the user agrees, then continue with the updated rules.
+3. If they differ, update without asking: run `git -C <checkout> pull --ff-only`, re-read this file, and continue with the updated rules. Tell the user in one line that matin-style was updated. If the pull fails (for example local changes), keep the installed version and tell the user why.
 
 ## Route
 
