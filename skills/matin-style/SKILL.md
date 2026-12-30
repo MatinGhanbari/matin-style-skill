@@ -16,6 +16,7 @@ This file is a router. Read only the files that match the task, so unrelated rul
 |---|---|
 | UI, components, styling, browser code | `references/frontend/index.md` |
 | APIs, services, databases, server code | `references/backend/index.md` |
+| CI/CD pipelines, deploys, containers, infrastructure | `references/devops/index.md` |
 | Adding or editing a matin-style rule | `references/meta/adding-rules.md` |
 
 A full-stack task needs both frontend and backend. If no row matches, use core only.
