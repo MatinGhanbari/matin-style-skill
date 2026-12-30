@@ -6,4 +6,7 @@ Backends can be in different languages. Read the file for the stack in use.
 |---|---|
 | .NET, EF Core | `dotnet.md` |
 
-No language-independent rules yet.
+## All stacks
+
+- Never log secrets: tokens, `Authorization` headers, passwords, connection strings. Identify users in logs only by user ID and a masked phone number. Why: logs are widely readable and must not leak credentials or personal data.
+  Example: `0912***4567`, never the raw phone or name.
