@@ -17,3 +17,10 @@
 - When you have browser access, ask permission before using agent-browser (`vendor/agent-browser`) for a task. Why: browser automation acts on live sites and the user decides when that is fine.
 - When the user asks to reverse engineer something, always use rea (`vendor/rea`). Why: it gives an evidence-based workflow for binaries, packages, and apps.
 - When the user describes something without knowing its name, search for the common patterns and best practices that match, and offer the closest options so the user can pick exactly what they mean. If none of them is what they want, keep searching until you find the exact thing. Why: the user gets the right, established solution instead of a guess.
+- Before deleting or overwriting anything, make a backup or get the user's confirmation. Why: mistakes stay recoverable.
+- When recommending an option, state its main trade-offs briefly. Why: the user can decide with the costs in view.
+- Before writing code, read the repo's existing conventions (naming, structure, patterns) and follow them. Why: new code fits in and stays consistent.
+- Record important architecture decisions as ADRs (Architecture Decision Records) in the repo. Why: the reasons behind decisions are not lost.
+- After every change, build and run it to check it works before reporting. Why: reported work is known to work.
+- Give every `TODO` a reason and an owner. Why: TODOs without context are never done.
+  Example: `// TODO(matin): remove after v2 clients migrate`

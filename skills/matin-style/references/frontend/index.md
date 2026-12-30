@@ -31,3 +31,9 @@
 - Keep text color contrast at WCAG AA or better (4.5:1 for normal text, 3:1 for large text). Why: text stays readable for everyone, in every theme.
 - Disable a form's submit button and show progress while its request is in flight. Why: double clicks must not send duplicate submissions.
 - Wrap independent parts of the UI in error boundaries with a small fallback. Why: one failing part must not blank the whole page.
+- With optimistic UI updates, roll the UI back to its previous state and tell the user when the request fails. Why: the screen must never show a change the server rejected.
+- Debounce search and typeahead inputs, and cancel stale requests (for example with `AbortController`). Why: fewer requests, and old responses never overwrite newer results.
+- Keep the user's form input when a submission fails. Why: users must not retype everything because of one error.
+- Code-split routes and lazy-load heavy components. Why: the first page loads only what it needs.
+- Keep filters, tabs, search, and paging state in the URL. Why: views can be shared and bookmarked, and the back button works.
+- Show clear success or error feedback (for example a toast) for every user action. Why: users always know whether their action worked.

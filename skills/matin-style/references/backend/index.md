@@ -25,3 +25,9 @@ Backends can be in different languages. Read the file for the stack in use.
 - Shut services down gracefully: on `SIGTERM`, stop accepting new work, finish in-flight requests and jobs, then exit. Why: deploys and restarts must not drop requests or leave half-done work.
 - Send correct HTTP cache headers (`Cache-Control`, `ETag`), and give every server-side cache entry a clear key and explicit invalidation when the data changes. Why: users get fast responses without seeing stale data.
 - Run multi-step database writes that must succeed or fail together in one transaction. Why: a failure halfway must not leave inconsistent data.
+- Validate every request at the API boundary, and return validation errors per field. Why: bad input never reaches business logic, and clients can show each error next to its field.
+- Run slow work (email, SMS, file processing, third-party calls) in background jobs, not inside the request. Why: requests stay fast and failures can be retried.
+- Use optimistic concurrency (a row version or concurrency token) for records that can be edited at the same time. Why: one user's save must not silently overwrite another's.
+- Give every table audit fields (`CreatedAt`, `UpdatedAt`, `CreatedBy`), set automatically. Why: you can always tell when and by whom data changed.
+- Generate API docs automatically with OpenAPI from the code, so they stay current. Why: hand-written docs drift from the real API.
+- Inject dependencies through DI, and never keep mutable static state. Why: code stays testable and thread-safe.

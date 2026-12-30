@@ -8,3 +8,9 @@
 - Give every service separate liveness and readiness health checks: liveness only says the process is alive, readiness also checks key dependencies such as the database and cache. Deploys and load balancers send traffic only to ready instances. Why: an instance that is up but cannot reach its database must not receive traffic.
 - Scan dependencies and container images for known vulnerabilities in CI, with the scan job set to allow failure so findings are reported without blocking the pipeline. Why: vulnerable packages are surfaced early without stopping delivery.
   Example: `allow_failure: true` (GitLab CI) or `continue-on-error: true` (GitHub Actions).
+- Build each image once and promote the same image through every environment, with configuration from environment variables. Why: what was tested is exactly what runs in production.
+- Have a rollback plan for every deploy, and keep the previous image available. Why: a bad release can be undone in minutes.
+- Monitor error rate and latency, and alert when they cross thresholds. Why: problems are noticed before users report them.
+- Back up data automatically, and test restoring from backups regularly. Why: an untested backup may not work when it is needed.
+- Centralize logs and set a clear retention period. Why: logs from every service can be searched in one place without growing forever.
+- Set CPU and memory limits for every container. Why: one service cannot starve the others.
