@@ -1,3 +1,4 @@
 # Workflow
 
 - Run optional skills or special workflows only when the user names them explicitly. Why: the user decides when a heavier workflow is worth it.
+- When the user sends a link to a skill or tool, open it, give a short summary of what it does, and ask before installing. Why: the user wants to know what gets installed before it runs.
