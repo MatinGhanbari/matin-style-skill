@@ -22,3 +22,5 @@ Backends can be in different languages. Read the file for the stack in use.
 - With an ORM, always filter, sort, and page in the database query, and select only the columns you need (for example with a projection). Never load whole tables or entities into memory to filter them in code. Why: moving unneeded data wastes memory, bandwidth, and database time.
   Example: `db.Users.Where(u => u.IsActive).Select(u => new { u.Id, u.Name })`, not `db.Users.ToList().Where(...)`.
 - Avoid N+1 queries (load related data in one query or a batch), and index the columns that queries filter, join, or sort on. Why: N+1 queries and missing indexes are the most common causes of slow endpoints.
+- Shut services down gracefully: on `SIGTERM`, stop accepting new work, finish in-flight requests and jobs, then exit. Why: deploys and restarts must not drop requests or leave half-done work.
+- Send correct HTTP cache headers (`Cache-Control`, `ETag`), and give every server-side cache entry a clear key and explicit invalidation when the data changes. Why: users get fast responses without seeing stale data.

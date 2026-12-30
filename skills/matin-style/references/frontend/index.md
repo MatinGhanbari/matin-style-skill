@@ -25,3 +25,4 @@
 - Give every image explicit `width` and `height` (or `aspect-ratio`), serve modern formats (AVIF or WebP), and lazy-load images below the fold. Why: the layout does not shift while loading, and pages load faster.
 - Respect `prefers-reduced-motion`: when the user has reduced motion turned on, shorten or turn off animations and parallax. Why: motion can cause discomfort, and the user's system setting comes first.
 - Load web fonts with `font-display: swap`, preload the main font files, and serve subsets with only the glyphs needed. Why: text shows immediately and font downloads stay small.
+- Give every public page a unique `title`, a `meta description`, a `canonical` link, and structured data (JSON-LD) where it fits. Why: search engines and AI answers can find, understand, and cite the page.
