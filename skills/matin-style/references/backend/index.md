@@ -10,3 +10,4 @@ Backends can be in different languages. Read the file for the stack in use.
 
 - Never log secrets: tokens, `Authorization` headers, passwords, connection strings. Identify users in logs only by user ID and a masked phone number. Why: logs are widely readable and must not leak credentials or personal data.
   Example: `0912***4567`, never the raw phone or name.
+- Read every config value with a safe default when it is empty or missing, so the service never crashes on config. Why: one empty value once took a whole service down at startup.
