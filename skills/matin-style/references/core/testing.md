@@ -9,3 +9,7 @@
 - CI builds, lints, and tests every merge request, and it must be green before merging. Why: broken code never reaches the main branch.
 - Measure test coverage, but do not chase a coverage number. Why: meaningful tests matter more than a percentage.
 - Add visual regression tests (screenshot comparison) for important UI. Why: unintended visual changes are caught before release.
+- Run an automated smoke test after every deploy. Why: a broken deploy is caught in minutes, not by users.
+- Build test data with builders or factories that have sensible defaults. Why: tests stay short and show only the values that matter.
+- Add contract tests between services that talk to each other. Why: an API change that breaks a consumer is caught before deploy.
+- Keep the test suite fast and able to run in parallel. Why: slow suites get skipped.

@@ -37,3 +37,9 @@
 - Code-split routes and lazy-load heavy components. Why: the first page loads only what it needs.
 - Keep filters, tabs, search, and paging state in the URL. Why: views can be shared and bookmarked, and the back button works.
 - Show clear success or error feedback (for example a toast) for every user action. Why: users always know whether their action worked.
+- Virtualize very long lists so only the visible rows are rendered. Why: thousands of DOM nodes make scrolling and typing slow.
+- Give every input the right `type`, `inputmode`, and `autocomplete` (for example `tel`, `email`, `numeric`). Why: mobile users get the right keyboard and browsers can autofill.
+- Warn the user before they leave a page with unsaved changes. Why: work is not lost by an accidental click or close.
+- Use semantic HTML elements (`button`, `a`, `nav`, `main`, `label`), never a clickable `div`. Why: keyboards, screen readers, and search engines understand the page for free.
+- Show dates in the user's locale and calendar (for example the Solar Hijri calendar for Persian), while storing them in a standard format. Why: users read dates in the calendar they actually use.
+- Prefetch likely next pages or data on hover or when links come into view. Why: navigation feels instant.

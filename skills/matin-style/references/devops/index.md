@@ -14,3 +14,9 @@
 - Back up data automatically, and test restoring from backups regularly. Why: an untested backup may not work when it is needed.
 - Centralize logs and set a clear retention period. Why: logs from every service can be searched in one place without growing forever.
 - Set CPU and memory limits for every container. Why: one service cannot starve the others.
+- Define infrastructure as code (for example Compose, Terraform, or Ansible) and keep it in the repo. Why: environments are reproducible and changes are reviewed.
+- Deploy without downtime (rolling or blue-green) and switch traffic only after health checks pass. Why: users never see a deploy.
+- Keep staging as close to production as possible (same images, versions, and configuration shape). Why: bugs show up in staging, not in production.
+- Use TLS everywhere, and renew certificates automatically or alert well before they expire. Why: an expired certificate takes the whole site down.
+- Automate dependency update pull requests (for example Renovate or Dependabot). Why: updates stay small and security fixes arrive quickly.
+- Monitor uptime from outside your own network. Why: internal checks can pass while users cannot reach the site.

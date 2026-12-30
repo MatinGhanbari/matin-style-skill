@@ -31,3 +31,9 @@ Backends can be in different languages. Read the file for the stack in use.
 - Give every table audit fields (`CreatedAt`, `UpdatedAt`, `CreatedBy`), set automatically. Why: you can always tell when and by whom data changed.
 - Generate API docs automatically with OpenAPI from the code, so they stay current. Why: hand-written docs drift from the real API.
 - Inject dependencies through DI, and never keep mutable static state. Why: code stays testable and thread-safe.
+- Keep controllers and endpoints thin; put business logic in the domain or service layer. Why: logic stays testable and reusable outside HTTP.
+- Return correct HTTP status codes (for example `201 Created` with a `Location` header after creating a resource, `404` when it does not exist). Why: clients and tools can rely on standard semantics.
+- Keep async code async all the way through. Never block on async work (for example `.Result` or `.Wait()` in .NET). Why: blocking wastes threads and can deadlock under load.
+- When a scheduled job can run on several instances, guard it with a distributed lock. Why: the job must not run twice at the same time.
+- Sign outgoing webhooks, and verify the signature of every incoming webhook before trusting it. Why: nobody can forge webhook calls.
+- Soft-delete user-facing data (mark it deleted) instead of removing it. Why: mistakes can be undone and history stays intact.

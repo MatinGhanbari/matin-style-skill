@@ -10,3 +10,7 @@
 - For file uploads, limit type and size, rename files on the server, and store them outside the web root. Why: uploaded files must never run as code or overwrite other files.
 - Hash passwords with Argon2 or bcrypt. Never store them plain or with a fast hash. Why: a leaked database must not reveal passwords.
 - Configure CORS with an explicit allowlist of origins. Never use `*` for authenticated APIs. Why: only trusted sites can call the API with user credentials.
+- Check authorization on every resource access, not only on the route, so changing an ID never exposes someone else's data (IDOR). Why: authentication alone does not stop users from reading or editing others' records.
+- Write sensitive actions (login, failed login, role or permission changes, data exports) to an audit log. Why: security incidents can be traced and investigated.
+- Keep access tokens short-lived, and rotate refresh tokens on every use. Why: a stolen token is useful only briefly, and reuse can be detected.
+- Protect cookie-authenticated forms and state-changing requests against CSRF. Why: other sites must not trigger actions with the user's session.

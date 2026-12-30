@@ -24,3 +24,9 @@
 - After every change, build and run it to check it works before reporting. Why: reported work is known to work.
 - Give every `TODO` a reason and an owner. Why: TODOs without context are never done.
   Example: `// TODO(matin): remove after v2 clients migrate`
+- Measure (profile) before optimizing, and optimize only what the measurements show. Why: guessing at bottlenecks wastes time and adds complexity.
+- Ask the user before any large refactor outside the task's scope. Why: unrequested rewrites add risk and review load.
+- Prefer proven, well-known technology over new or niche tools. Why: it is better documented, better supported, and easier to hire for.
+- Use clear, descriptive names and avoid abbreviations. Why: code reads without guesswork.
+- When unsure about an API or library, read its official docs for the exact version in use. Why: APIs change between versions, and memory can be outdated.
+- At the end of a task, report a short summary of the changes and the files changed. Why: the user can review quickly.
