@@ -22,3 +22,4 @@
 - Always keep performance in mind, and add small, smooth micro-animations in the spirit of iOS so the app feels good to use. Why: fast pages with subtle motion feel polished.
 - Build animations and UI behavior with CSS wherever possible; use JavaScript only when CSS cannot do it. Why: CSS is faster, lighter, and runs off the main thread.
 - On desktop, make parts of the site interactive wherever it fits (for example hover states and cursor-aware effects). Why: interaction makes the site feel alive and pleasant to use.
+- Give every image explicit `width` and `height` (or `aspect-ratio`), serve modern formats (AVIF or WebP), and lazy-load images below the fold. Why: the layout does not shift while loading, and pages load faster.

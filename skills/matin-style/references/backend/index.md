@@ -16,3 +16,6 @@ Backends can be in different languages. Read the file for the stack in use.
 - Create a new API version only for breaking changes. Additive, backward-compatible changes (such as a new optional field) stay in the current version. Why: existing clients must not break without notice.
 - Write structured logs (separate fields, not concatenated strings), and give every request a request or correlation ID that is passed between all services and included in every log line for that request. Why: one request can then be traced across every service quickly when something fails.
 - Make requests that require it (such as retried calls, duplicate submissions, or state-changing operations) idempotent. Why: retries and repeated requests must not duplicate records or side effects.
+- Store and transfer times in UTC, and convert to the user's time zone only for display. Why: mixed time zones cause silent off-by-hours bugs.
+- Give every outbound call (HTTP, database, queue) a timeout, and retry transient failures with exponential backoff, only for idempotent operations. Why: one slow dependency must not hang the service, and retries must not duplicate side effects.
+- Never swallow errors: handle each one, or log it with context and rethrow. Empty `catch` blocks are not allowed. Why: silent failures hide bugs until they become outages.
