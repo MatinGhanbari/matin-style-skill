@@ -3,3 +3,4 @@
 - Never hand-edit or hand-commit generated build output (minified `.min.js`, bundles, `dist`); only the build step produces it. Why: hand-made output drifts from the source and breaks the next build.
 - When a design exists (for example Figma), match it exactly and keep it responsive. Ask before changing a shared component, and change it without breaking its other usages. Why: the design is the spec, and shared components are used in places the task does not show.
 - Build Persian UI as RTL and use CSS logical properties (`margin-inline-start`, `padding-inline-end`, `inset-inline-start`) instead of `left`/`right`. Why: layouts then work in RTL without separate overrides.
+- Manage `z-index` with one central scale of CSS variables (for example `--z-header`, `--z-modal`). Never use arbitrary numbers like `9999`. Why: a single scale keeps stacking order predictable.
