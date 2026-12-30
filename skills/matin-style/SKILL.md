@@ -7,6 +7,14 @@ description: Matin's personal working preferences for communication, git, fronte
 
 This file is a router. Read only the files that match the task, so unrelated rules stay out of context.
 
+## Check for updates
+
+Once per session, before the first task, compare the installed copy with GitHub:
+
+1. Find the git checkout this skill folder comes from (it is often a link to `~/.matin-style-skill`). If it is not a git checkout or there is no network, skip this check.
+2. Compare `git -C <checkout> rev-parse HEAD` with the commit from `git ls-remote https://github.com/MatinGhanbari/matin-style-skill.git refs/heads/main`.
+3. If they differ, tell the user a newer version is available and offer to update it with `git -C <checkout> pull --ff-only`. Update only after the user agrees, then continue with the updated rules.
+
 ## Route
 
 1. Always read `references/core/index.md`.
