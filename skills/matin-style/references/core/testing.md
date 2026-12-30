@@ -4,7 +4,7 @@
 - After implementing a feature, always test it end to end with Playwright at desktop, tablet, and mobile viewport sizes. Why: features often break only at one screen size.
 - Unit-test business logic, and write integration tests against a real database running in a container (for example Testcontainers). Why: mocks of the database hide real query and mapping bugs.
 - Name tests after the behavior they expect. Why: a failing test explains itself.
-  Example: `Returns410_WhenAdIsExpired`
+  Example: `ReturnsNotFound_WhenUserDoesNotExist`
 - Fix or quarantine a flaky test as soon as it is noticed. Why: flaky tests teach everyone to ignore red builds.
 - CI builds, lints, and tests every merge request, and it must be green before merging. Why: broken code never reaches the main branch.
 - Measure test coverage, but do not chase a coverage number. Why: meaningful tests matter more than a percentage.
