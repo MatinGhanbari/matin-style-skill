@@ -8,3 +8,4 @@
 - Give every data-loading view separate loading, empty, and error states. Show the empty state only when the request succeeded and returned no items. Why: a failed request shown as "no items" hides outages.
 - Show money amounts with the locale's thousands separators, and while the user types an amount, show it in words in the UI language with the currency below the field. Why: large numbers are easy to mistype by a digit.
 - Make every interactive element reachable by keyboard with a visible focus style, give every form field a label, and give every meaningful image an `alt` text. Why: keyboard and screen-reader users can use the site, and search engines understand the content better.
+- When no design is provided, build the UI with taste-skill. Keep the RTL and other frontend rules here on top of it. Why: without a design, it avoids generic-looking UI.

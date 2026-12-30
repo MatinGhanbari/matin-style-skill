@@ -22,6 +22,19 @@ This file is a router. Read only the files that match the task, so unrelated rul
 A full-stack task needs both frontend and backend. If no row matches, use core only.
 Do not open the other folders "just in case".
 
+## Vendored skills
+
+Text copies of public skills live in `vendor/`, each with its `LICENSE` and `UPSTREAM.md`. Heavy assets were not copied; fetch them from upstream if needed.
+
+| Use for | Read |
+|---|---|
+| Complex, multi-step tasks: interview to settle the plan | `vendor/grill-me/skills/productivity/grill-me/SKILL.md` (delegates to `grilling`) |
+| Complex, multi-step tasks, when complexity is high | `vendor/superpowers/skills/using-superpowers/SKILL.md` |
+| Promotional or launch videos | `vendor/brag/skills/brag/SKILL.md` |
+| Frontend work with no design provided | `vendor/taste-skill/skills/taste-skill/SKILL.md` |
+
+Where a vendored skill conflicts with matin-style, matin-style wins. For example: ask one question at a time, never push or deploy without OK, and never rebase or force push.
+
 ## When rules conflict
 
 1. What the user asks for right now
