@@ -1,0 +1,8 @@
+# Core
+
+Applies to every task. Read the topic file only when it is relevant.
+
+| When | Read |
+|---|---|
+| Writing replies or explanations | `communication.md` |
+| Committing, branching, opening a PR | `git.md` |
