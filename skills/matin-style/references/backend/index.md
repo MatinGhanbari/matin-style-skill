@@ -9,8 +9,8 @@ Backends can be in different languages. Read the file for the stack in use.
 ## All stacks
 
 - Never log secrets: tokens, `Authorization` headers, passwords, connection strings. Identify users in logs only by user ID and a masked phone number. Why: logs are widely readable and must not leak credentials or personal data.
-  Example: `0912***4567`, never the raw phone or name.
-- Read every config value with a safe default when it is empty or missing, so the service never crashes on config. Why: one empty value once took a whole service down at startup.
+  Example: `555***4567`, never the raw phone or name.
+- Read every config value with a safe default when it is empty or missing, so the service never crashes on config. Why: a single empty or missing value must never take a whole service down.
 - Create heavy clients (database, cache, HTTP) once and reuse them as singletons or through a factory. Never create one per request. Why: per-request clients waste connections and slow every call.
 - Return every API error in one consistent shape (problem details, RFC 7807). Never send stack traces or internal details to clients. Why: clients handle all errors the same way and internals do not leak.
 - Create a new API version only for breaking changes. Additive, backward-compatible changes (such as a new optional field) stay in the current version. Why: existing clients must not break without notice.
