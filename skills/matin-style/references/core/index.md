@@ -7,3 +7,4 @@ Applies to every task. Read the topic file only when it is relevant.
 | Writing replies or explanations | `communication.md` |
 | Committing, branching, opening a PR | `git.md` |
 | Fixing a bug, writing tests | `testing.md` |
+| Handling secrets or credentials | `security.md` |
