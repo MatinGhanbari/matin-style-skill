@@ -41,6 +41,13 @@ Text copies of public skills live in `vendor/`, each with its upstream LICENSE a
 | Writing or changing any code |  `vendor/ponytail/skills/ponytail/SKILL.md` |
 | Writing or editing text, slides, or commit messages | `vendor/no-ai-tells/SKILL.md` |
 | Written Persian deliverables (not chat replies) | `vendor/persian-writing/SKILL.md` |
+| Asking about TDD before new code; test-first when the user agrees | `vendor/tdd/SKILL.md` |
+| Improving an existing codebase | `vendor/improve-codebase-architecture/SKILL.md` |
+| Specialized tasks: finding a specialist skill, after the user agrees | `vendor/find-skills/SKILL.md` |
+| Browser work, after the user agrees | `vendor/agent-browser/SKILL.md` |
+| Reverse engineering | `vendor/rea/SKILL.md` |
+| All frontend work | `vendor/frontend-design/SKILL.md` |
+| React or Next.js code | `vendor/vercel-react-best-practices/SKILL.md` |
 | Promotional or launch videos | `vendor/brag/skills/brag/SKILL.md` |
 | Frontend work with no design provided | `vendor/taste-skill/skills/taste-skill/SKILL.md` |
 

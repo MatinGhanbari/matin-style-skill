@@ -10,3 +10,9 @@
 - Reuse existing, good-quality code, components, or tools instead of building them from scratch. A new dependency still needs the user's OK. Why: proven work is faster and safer than a rewrite.
 - Always keep code clean, tidy, and principled, and write it with ponytail (`vendor/ponytail`): solve the whole task with the least new code. Why: small, clear code is easier to read, review, and maintain.
 - For a multi-step task, always plan first, then execute. Why: a plan catches wrong turns before any work is done.
+- Before starting a task, ask about its scope and goal in your questions, so you can choose the best-fitting architecture. Why: the right design depends on what the work is really for.
+- Before writing new code, ask whether to use TDD, and say it uses more tokens but gives better results. If the user agrees, follow tdd (`vendor/tdd`); otherwise do not force test-first, even where superpowers says to. Why: TDD costs more, so the user decides.
+- When improving an existing codebase, use improve-codebase-architecture (`vendor/improve-codebase-architecture`). Why: it finds the changes that make the design deeper and easier to work with.
+- For a specialized task, ask whether to look for better specialized skills with find-skills (`vendor/find-skills`). If the user agrees, use the skill you find together with matin-style; matin-style rules take priority. Why: a specialist skill knows the domain, while matin-style keeps the user's standards.
+- When you have browser access, ask permission before using agent-browser (`vendor/agent-browser`) for a task. Why: browser automation acts on live sites and the user decides when that is fine.
+- When the user asks to reverse engineer something, always use rea (`vendor/rea`). Why: it gives an evidence-based workflow for binaries, packages, and apps.
