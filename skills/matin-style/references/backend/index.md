@@ -15,3 +15,4 @@ Backends can be in different languages. Read the file for the stack in use.
 - Return every API error in one consistent shape (problem details, RFC 7807). Never send stack traces or internal details to clients. Why: clients handle all errors the same way and internals do not leak.
 - Create a new API version only for breaking changes. Additive, backward-compatible changes (such as a new optional field) stay in the current version. Why: existing clients must not break without notice.
 - Write structured logs (separate fields, not concatenated strings), and give every request a request or correlation ID that is passed between all services and included in every log line for that request. Why: one request can then be traced across every service quickly when something fails.
+- Make requests that require it (such as retried calls, duplicate submissions, or state-changing operations) idempotent. Why: retries and repeated requests must not duplicate records or side effects.

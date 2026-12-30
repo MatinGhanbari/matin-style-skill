@@ -11,3 +11,4 @@
 - When no design file or Figma is provided, always build the UI with taste-skill. Keep the RTL and other frontend rules here on top of it. Why: without a design, it avoids generic-looking UI.
 - After building or updating a design, always review the UI with the web-design-guidelines skill. Why: catches accessibility, focus, layout, and UX issues before handoff.
 - For new, modern designs, consider using a morphing drawer, reveal navigation, and morphing drop-down where they fit. Why: gives navigation and overlays smooth, polished transitions instead of abrupt show/hide states.
+- Apply anticipation, overlapping action, and spatial continuity in UI motion and transitions. Why: keeps interactions natural, readable, and connected across state changes.
