@@ -1,3 +1,9 @@
 # Backend
 
-- Create database migrations only with EF Core. Never add hand-written SQL migration files. Why: one migration history, generated from the model, stays consistent.
+Backends can be in different languages. Read the file for the stack in use.
+
+| Stack | Read |
+|---|---|
+| .NET, EF Core | `dotnet.md` |
+
+No language-independent rules yet.
