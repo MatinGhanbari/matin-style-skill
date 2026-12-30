@@ -24,3 +24,4 @@ Backends can be in different languages. Read the file for the stack in use.
 - Avoid N+1 queries (load related data in one query or a batch), and index the columns that queries filter, join, or sort on. Why: N+1 queries and missing indexes are the most common causes of slow endpoints.
 - Shut services down gracefully: on `SIGTERM`, stop accepting new work, finish in-flight requests and jobs, then exit. Why: deploys and restarts must not drop requests or leave half-done work.
 - Send correct HTTP cache headers (`Cache-Control`, `ETag`), and give every server-side cache entry a clear key and explicit invalidation when the data changes. Why: users get fast responses without seeing stale data.
+- Run multi-step database writes that must succeed or fail together in one transaction. Why: a failure halfway must not leave inconsistent data.

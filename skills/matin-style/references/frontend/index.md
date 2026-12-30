@@ -26,3 +26,8 @@
 - Respect `prefers-reduced-motion`: when the user has reduced motion turned on, shorten or turn off animations and parallax. Why: motion can cause discomfort, and the user's system setting comes first.
 - Load web fonts with `font-display: swap`, preload the main font files, and serve subsets with only the glyphs needed. Why: text shows immediately and font downloads stay small.
 - Give every public page a unique `title`, a `meta description`, a `canonical` link, and structured data (JSON-LD) where it fits. Why: search engines and AI answers can find, understand, and cite the page.
+- Write CSS mobile-first: base styles for small screens, then `min-width` media queries for larger ones. Why: mobile stays the default path and layouts scale up cleanly.
+- Follow the system light or dark theme by default (`prefers-color-scheme`), and persist the user's own choice once they pick one. Why: the site matches the user's setting without asking, and their choice sticks.
+- Keep text color contrast at WCAG AA or better (4.5:1 for normal text, 3:1 for large text). Why: text stays readable for everyone, in every theme.
+- Disable a form's submit button and show progress while its request is in flight. Why: double clicks must not send duplicate submissions.
+- Wrap independent parts of the UI in error boundaries with a small fallback. Why: one failing part must not blank the whole page.
