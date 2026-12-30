@@ -1,6 +1,6 @@
 ---
 name: matin-style
-description: Matin's personal working preferences for communication, git, frontend and backend work. Use this whenever the user says "matin style", "matin-style", "do it matin style" or "متین استایل", or asks to add, change or remove one of their matin-style rules.
+description: Matin's personal working preferences for communication, git, frontend, backend, mobile and DevOps work. Use this whenever the user says "matin style", "matin-style", "do it matin style" or "متین استایل", or asks to add, change or remove one of their matin-style rules.
 ---
 
 # matin-style
@@ -24,10 +24,11 @@ Once per session, before the first task, compare the installed copy with GitHub:
 |---|---|
 | UI, components, styling, browser code | `references/frontend/index.md` |
 | APIs, services, databases, server code | `references/backend/index.md` |
+| Mobile apps (Android, iOS, cross-platform) | `references/mobile/index.md` |
 | CI/CD pipelines, deploys, containers, infrastructure | `references/devops/index.md` |
 | Adding or editing a matin-style rule | `references/meta/adding-rules.md` |
 
-A full-stack task needs both frontend and backend. If no row matches, use core only.
+Each area `index.md` has its own table of topic files; read only the topics the task touches. A full-stack task needs both frontend and backend. If no row matches, use core only.
 Do not open the other folders "just in case".
 
 ## Vendored skills

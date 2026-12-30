@@ -36,8 +36,9 @@ The agent always reads the core rules, then only the frontend, backend, or DevOp
 | Domain | Covers |
 |---|---|
 | [Core](skills/matin-style/references/core/index.md) | Communication, Git, testing, security, workflow |
-| [Frontend](skills/matin-style/references/frontend/index.md) | UI, components, styling, accessibility |
-| [Backend](skills/matin-style/references/backend/index.md) | APIs, services, logging, config; [.NET](skills/matin-style/references/backend/dotnet.md) |
+| [Frontend](skills/matin-style/references/frontend/index.md) | UI, components, accessibility; [design](skills/matin-style/references/frontend/design.md), [performance](skills/matin-style/references/frontend/performance.md) |
+| [Backend](skills/matin-style/references/backend/index.md) | Services, logging, config; [APIs](skills/matin-style/references/backend/api.md), [databases](skills/matin-style/references/backend/database.md), [.NET](skills/matin-style/references/backend/dotnet.md) |
+| [Mobile](skills/matin-style/references/mobile/index.md) | Native and cross-platform apps |
 | [DevOps](skills/matin-style/references/devops/index.md) | CI/CD, deploys, containers, infrastructure |
 
 ## Third-party skills

@@ -1,5 +1,14 @@
 # Frontend
 
+Read this file for any frontend task, then only the topic files the task needs.
+
+| Task involves | Read |
+|---|---|
+| Visual design, styling, animation, icons, themes, component libraries | `design.md` |
+| Page speed, assets, loading, large lists | `performance.md` |
+
+## All frontends
+
 - Never hand-edit or hand-commit generated build output (minified `.min.js`, bundles, `dist`); only the build step produces it. Why: hand-made output drifts from the source and breaks the next build.
 - When a design exists (for example Figma), match it exactly and keep it responsive. Ask before changing a shared component, and change it without breaking its other usages. Why: the design is the spec, and shared components are used in places the task does not show.
 - Build right-to-left UI (for example Persian, Arabic, Hebrew) as RTL and use CSS logical properties (`margin-inline-start`, `padding-inline-end`, `inset-inline-start`) instead of `left`/`right`. Why: layouts then work in RTL without separate overrides.
@@ -8,38 +17,15 @@
 - Give every data-loading view separate loading, empty, and error states. Show the empty state only when the request succeeded and returned no items. Why: a failed request shown as "no items" hides outages.
 - Show money amounts with the locale's thousands separators, and while the user types an amount, show it in words in the UI language with the currency below the field. Why: large numbers are easy to mistype by a digit.
 - Make every interactive element reachable by keyboard with a visible focus style, give every form field a label, and give every meaningful image an `alt` text. Why: keyboard and screen-reader users can use the site, and search engines understand the content better.
-- When no design file or Figma is provided, always build the UI with taste-skill. Keep the RTL and other frontend rules here on top of it. Why: without a design, it avoids generic-looking UI.
-- After building or updating a design, always review the UI with the web-design-guidelines skill. Why: catches accessibility, focus, layout, and UX issues before handoff.
-- For new, modern designs, consider using a morphing drawer, reveal navigation, and morphing drop-down where they fit. Why: gives navigation and overlays smooth, polished transitions instead of abrupt show/hide states.
-- Apply anticipation, overlapping action, and spatial continuity in UI motion and transitions. Why: keeps interactions natural, readable, and connected across state changes.
-- For a polished, high-end feel, use theme switching animation, skeleton loading, live feedback on inputs, section stacking, and hold-to-confirm on important buttons. Why: makes interactions feel deliberate and helps prevent accidental critical actions.
-- Use Lucide for icons (when the project uses Kashi, use Kashi icons from `@kashi-ui/icons` instead), and always use morphicons to animate transitions between icons, whichever icon set is used (for example menu to close). Both are pre-approved dependencies. Why: one consistent icon set, and icon state changes feel smooth.
-  Example: `<MorphIcon icon={open ? X : Menu} />`
-- For a premium feel, build these by default: an animated theme switch (light and dark fade or reveal instead of an instant swap), skeleton loading shaped like the real content, live feedback on inputs as the user types, section stacking on long pages (each section slides over the previous one with sticky positioning while scrolling), and hold-to-confirm with visible progress on important or destructive buttons. Why: these details make the site feel polished and prevent accidental actions.
-- Where parallax scrolling would clearly improve a page, suggest it and ask the user before adding it. Why: parallax suits only some pages and the user decides when it fits.
-- In a Persian project where the user has not chosen a component library, use Kashi (https://github.com/Sepantapouya/Kashi): `@kashi-ui/react` with `@kashi-ui/css` for React, or `@kashi-ui/elements` for Vue, Svelte, and plain HTML. It is a pre-approved dependency. Why: it is RTL-first and ships Persian-specific pieces such as the Jalali calendar and national ID and IBAN validation.
-- For all frontend work, use frontend-design (`vendor/frontend-design`); for React or Next.js code, also follow vercel-react-best-practices (`vendor/vercel-react-best-practices`). Why: they give strong defaults for design quality and React performance.
-- Always keep performance in mind, and add small, smooth micro-animations in the spirit of iOS so the app feels good to use. Why: fast pages with subtle motion feel polished.
-- Build animations and UI behavior with CSS wherever possible; use JavaScript only when CSS cannot do it. Why: CSS is faster, lighter, and runs off the main thread.
-- On desktop, make parts of the site interactive wherever it fits (for example hover states and cursor-aware effects). Why: interaction makes the site feel alive and pleasant to use.
-- Give every image explicit `width` and `height` (or `aspect-ratio`), serve modern formats (AVIF or WebP), and lazy-load images below the fold. Why: the layout does not shift while loading, and pages load faster.
-- Respect `prefers-reduced-motion`: when the user has reduced motion turned on, shorten or turn off animations and parallax. Why: motion can cause discomfort, and the user's system setting comes first.
-- Load web fonts with `font-display: swap`, preload the main font files, and serve subsets with only the glyphs needed. Why: text shows immediately and font downloads stay small.
 - Give every public page a unique `title`, a `meta description`, a `canonical` link, and structured data (JSON-LD) where it fits. Why: search engines and AI answers can find, understand, and cite the page.
 - Write CSS mobile-first: base styles for small screens, then `min-width` media queries for larger ones. Why: mobile stays the default path and layouts scale up cleanly.
-- Follow the system light or dark theme by default (`prefers-color-scheme`), and persist the user's own choice once they pick one. Why: the site matches the user's setting without asking, and their choice sticks.
-- Keep text color contrast at WCAG AA or better (4.5:1 for normal text, 3:1 for large text). Why: text stays readable for everyone, in every theme.
 - Disable a form's submit button and show progress while its request is in flight. Why: double clicks must not send duplicate submissions.
 - Wrap independent parts of the UI in error boundaries with a small fallback. Why: one failing part must not blank the whole page.
 - With optimistic UI updates, roll the UI back to its previous state and tell the user when the request fails. Why: the screen must never show a change the server rejected.
-- Debounce search and typeahead inputs, and cancel stale requests (for example with `AbortController`). Why: fewer requests, and old responses never overwrite newer results.
 - Keep the user's form input when a submission fails. Why: users must not retype everything because of one error.
-- Code-split routes and lazy-load heavy components. Why: the first page loads only what it needs.
 - Keep filters, tabs, search, and paging state in the URL. Why: views can be shared and bookmarked, and the back button works.
 - Show clear success or error feedback (for example a toast) for every user action. Why: users always know whether their action worked.
-- Virtualize very long lists so only the visible rows are rendered. Why: thousands of DOM nodes make scrolling and typing slow.
 - Give every input the right `type`, `inputmode`, and `autocomplete` (for example `tel`, `email`, `numeric`). Why: mobile users get the right keyboard and browsers can autofill.
 - Warn the user before they leave a page with unsaved changes. Why: work is not lost by an accidental click or close.
 - Use semantic HTML elements (`button`, `a`, `nav`, `main`, `label`), never a clickable `div`. Why: keyboards, screen readers, and search engines understand the page for free.
 - Show dates in the user's locale and calendar (for example the Solar Hijri calendar for Persian), while storing them in a standard format. Why: users read dates in the calendar they actually use.
-- Prefetch likely next pages or data on hover or when links come into view. Why: navigation feels instant.
