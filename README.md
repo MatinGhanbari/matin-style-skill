@@ -2,7 +2,7 @@
   <img src="https://matinghanbari.github.io/favicon.png" alt="matin-style logo" width="120">
 </p>
 
-# matin-style
+# Matin Style
 
 > "Do it matin style."
 
