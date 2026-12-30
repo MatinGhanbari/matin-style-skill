@@ -5,3 +5,4 @@
 - Build Persian UI as RTL and use CSS logical properties (`margin-inline-start`, `padding-inline-end`, `inset-inline-start`) instead of `left`/`right`. Why: layouts then work in RTL without separate overrides.
 - Manage `z-index` with one central scale of CSS variables (for example `--z-header`, `--z-modal`). Never use arbitrary numbers like `9999`. Why: a single scale keeps stacking order predictable.
 - Send server-side redirects with a relative `Location` (for example `/panel/price`), and keep legacy URLs in one central redirect map that returns `301`. Why: absolute redirects can leak internal host names behind a proxy.
+- Give every data-loading view separate loading, empty, and error states. Show the empty state only when the request succeeded and returned no items. Why: a failed request shown as "no items" hides outages.
