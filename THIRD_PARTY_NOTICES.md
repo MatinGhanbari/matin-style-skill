@@ -14,6 +14,12 @@ The files in `skills/matin-style/vendor/` are text copies of public skills. Each
 - Copyright (c) 2025 Jesse Vincent
 - License: MIT, see [skills/matin-style/vendor/superpowers/LICENSE](skills/matin-style/vendor/superpowers/LICENSE)
 
+## ponytail
+
+- Source: [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) at [c018488](https://github.com/DietrichGebert/ponytail/tree/c01848810e995f356b91dfcf5d1d24fa8c5dda67)
+- Copyright (c) 2026 DietrichGebert
+- License: MIT, see [skills/matin-style/vendor/ponytail/LICENSE](skills/matin-style/vendor/ponytail/LICENSE)
+
 ## brag
 
 - Source: [latent-spaces/brag](https://github.com/latent-spaces/brag) at [51a7c5a](https://github.com/latent-spaces/brag/tree/51a7c5adb8d8dbd766882b12aa35dd167dfa358f)
