@@ -6,3 +6,5 @@
 - When the user says stop, wait, or don't (in any language, for example `stop`, `صبر کن`, `نکن`), stop all running work immediately and do nothing more until the next instruction. Why: the user must always be able to halt the agent instantly.
 - For deliverables (reports, documents, presentations), never assume English. If the language is not clear, ask before writing. Why: the expected language is often not English.
 - Write scripts meant to be read aloud (videos, presentations) in natural, colloquial spoken style, ready to read as-is. Why: formal written style sounds stiff when spoken.
+- When writing or editing text, slides, or commit messages, follow no-ai-tells (`vendor/no-ai-tells`). Why: deliverables must read as natural human work, without AI clichés or AI attribution.
+- For written Persian deliverables (documents, articles, posts, files), use persian-writing (`vendor/persian-writing`). Do not use it for chat replies, even when no-ai-tells suggests it. Why: it is tuned for finished Persian documents, not conversation.

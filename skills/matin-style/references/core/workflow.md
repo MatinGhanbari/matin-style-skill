@@ -9,3 +9,4 @@
 - Do not add a new package or library without asking. Solve it first with what the project already uses; if a new one is really needed, name it, say why, and ask. Why: every dependency adds maintenance, security and build-size cost.
 - Reuse existing, good-quality code, components, or tools instead of building them from scratch. A new dependency still needs the user's OK. Why: proven work is faster and safer than a rewrite.
 - Always keep code clean, tidy, and principled, and write it with ponytail (`vendor/ponytail`): solve the whole task with the least new code. Why: small, clear code is easier to read, review, and maintain.
+- For a multi-step task, always plan first, then execute. Why: a plan catches wrong turns before any work is done.

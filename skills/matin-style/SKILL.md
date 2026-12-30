@@ -39,6 +39,8 @@ Text copies of public skills live in `vendor/`, each with its upstream LICENSE a
 | Complex, multi-step tasks: interview to settle the plan | `vendor/grill-me/skills/productivity/grill-me/SKILL.md` (delegates to `grilling`) |
 | Complex, multi-step tasks, when complexity is high | `vendor/superpowers/skills/using-superpowers/SKILL.md` |
 | Writing or changing any code |  `vendor/ponytail/skills/ponytail/SKILL.md` |
+| Writing or editing text, slides, or commit messages | `vendor/no-ai-tells/SKILL.md` |
+| Written Persian deliverables (not chat replies) | `vendor/persian-writing/SKILL.md` |
 | Promotional or launch videos | `vendor/brag/skills/brag/SKILL.md` |
 | Frontend work with no design provided | `vendor/taste-skill/skills/taste-skill/SKILL.md` |
 

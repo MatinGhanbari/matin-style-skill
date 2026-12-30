@@ -45,8 +45,11 @@ Each folder in `vendor/` contains the upstream text, its license, and an `UPSTRE
 | grill-me | [mattpocock/skills](https://github.com/mattpocock/skills) | [558baad](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581) | [MIT](skills/matin-style/vendor/grill-me/LICENSE) | Interviewing the user to settle the plan before a complex, multi-step task |
 | superpowers | [obra/superpowers](https://github.com/obra/superpowers) | [522986d](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195) | [MIT](skills/matin-style/vendor/superpowers/LICENSE) | Complex, multi-step tasks that the agent judges highly complex |
 | ponytail | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | [c018488](https://github.com/DietrichGebert/ponytail/tree/c01848810e995f356b91dfcf5d1d24fa8c5dda67) | [MIT](skills/matin-style/vendor/ponytail/LICENSE) | Writing clean, minimal code on every coding task |
+| persian-writing | [ali2000hos/persian-writing](https://github.com/ali2000hos/persian-writing) | v1.3.0 | [MIT](skills/matin-style/vendor/persian-writing/LICENSE) | Written Persian deliverables |
 | brag | [latent-spaces/brag](https://github.com/latent-spaces/brag) | [51a7c5a](https://github.com/latent-spaces/brag/tree/51a7c5adb8d8dbd766882b12aa35dd167dfa358f) | [MIT](skills/matin-style/vendor/brag/LICENSE) | Promotional or launch videos |
 | taste-skill | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | [033b4aa](https://github.com/Leonxlnx/taste-skill/tree/033b4aa63209158a6a8dd90c8a20bc2e782efbca) | [MIT](skills/matin-style/vendor/taste-skill/LICENSE) | Frontend work when no design is provided |
+
+[no-ai-tells](skills/matin-style/vendor/no-ai-tells/SKILL.md) is my own skill for removing AI tells from text, slides, and commits.
 
 Heavy assets such as images, fonts, videos, and audio were not copied; get them from the upstream repository if needed.
 

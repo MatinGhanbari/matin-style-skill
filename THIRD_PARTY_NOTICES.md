@@ -20,6 +20,12 @@ The files in `skills/matin-style/vendor/` are text copies of public skills. Each
 - Copyright (c) 2026 DietrichGebert
 - License: MIT, see [skills/matin-style/vendor/ponytail/LICENSE](skills/matin-style/vendor/ponytail/LICENSE)
 
+## persian-writing
+
+- Source: [ali2000hos/persian-writing](https://github.com/ali2000hos/persian-writing), version 1.3.0
+- Copyright (c) 2026 persian-writing contributors
+- License: MIT, see [skills/matin-style/vendor/persian-writing/LICENSE](skills/matin-style/vendor/persian-writing/LICENSE). Its fonts are under SIL OFL upstream and are not included here.
+
 ## brag
 
 - Source: [latent-spaces/brag](https://github.com/latent-spaces/brag) at [51a7c5a](https://github.com/latent-spaces/brag/tree/51a7c5adb8d8dbd766882b12aa35dd167dfa358f)
