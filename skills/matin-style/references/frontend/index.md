@@ -12,3 +12,4 @@
 - After building or updating a design, always review the UI with the web-design-guidelines skill. Why: catches accessibility, focus, layout, and UX issues before handoff.
 - For new, modern designs, consider using a morphing drawer, reveal navigation, and morphing drop-down where they fit. Why: gives navigation and overlays smooth, polished transitions instead of abrupt show/hide states.
 - Apply anticipation, overlapping action, and spatial continuity in UI motion and transitions. Why: keeps interactions natural, readable, and connected across state changes.
+- For a polished, high-end feel, use theme switching animation, skeleton loading, live feedback on inputs, section stacking, and hold-to-confirm on important buttons. Why: makes interactions feel deliberate and helps prevent accidental critical actions.
