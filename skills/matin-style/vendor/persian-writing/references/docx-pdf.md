@@ -27,6 +27,7 @@ reusable part; the styling is not.
 4. Fonts and PDF conversion workflow
 5. Verification checklist (mandatory)
 6. python-docx equivalents
+7. Equations: LaTeX → native Word OMML (`<m:oMath>`)
 
 ---
 
@@ -141,16 +142,27 @@ sections.push({
 })
 ```
 
-**Setting it is not the same as it being written.** Some docx-js versions
-silently drop `bidi` from section properties, and in python-docx it is easy to
-append `<w:bidi/>` in the wrong position. `<w:bidi/>` must be the FIRST child
-of `<w:sectPr>` (OOXML enforces child order — appended at the end, renderers
-ignore it). Always check the produced file, not your source code:
+**Setting it is not the same as it being written.** `docx-js` (`dolanmiu/docx`)
+omits `bidi` on `SectionProperties`, and in `python-docx` calling `.append()`
+places `<w:bidi/>` after `<w:docGrid/>`. OOXML (`CT_SectPr`, ECMA-376) enforces
+child order: `<w:bidi/>` belongs **after** `<w:textDirection>` (so after
+`headerReference`, `footerReference`, `pgSz`, `pgMar`, `cols`, etc.) and
+**before** `<w:rtlGutter>`, `<w:docGrid>`, `<w:printerSettings>`,
+`<w15:footnoteColumns>`, and `<w:sectPrChange>` — neither first child nor
+appended after `<w:docGrid/>`. Always check the produced file, not your source
+code:
 
 ```bash
-unzip -p output.docx word/document.xml | grep -o '<w:sectPr[^>]*>.\{0,20\}'
-# want: <w:sectPr ...><w:bidi/><w:pgSz .../>
-# a sectPr going straight to <w:pgSz/> means the flag was dropped
+python3 -c "import zipfile, xml.etree.ElementTree as ET
+W = '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
+with zipfile.ZipFile('output.docx') as z:
+    root = ET.fromstring(z.read('word/document.xml'))
+parent = {c: p for p in root.iter() for c in p}
+for sp in root.iter(W + 'sectPr'):
+    if parent.get(sp) is None or parent[sp].tag != W + 'sectPrChange':
+        print([c.tag.split('}')[-1] for c in sp])"
+# want: ['pgSz', 'pgMar', 'cols', 'bidi', 'docGrid']
+# missing 'bidi', duplicate 'bidi', or 'bidi' before 'pgSz' / after 'docGrid' is invalid
 ```
 
 **What section bidi actually controls** (measured, LibreOffice render):
@@ -166,31 +178,20 @@ Treat section bidi as the safety net, not the mechanism: set it, verify it in
 the XML, AND set the per-paragraph/run/table flags. Belt and braces, because
 each covers what the other misses.
 
-**Patch it post-generation when the library drops it** — language-agnostic,
-works on any .docx from any toolchain:
+**Patch it post-generation when the library omits or misplaces it** — language-agnostic,
+works on any `.docx` from any toolchain:
 
-```python
-import zipfile, re, shutil
-
-def force_section_bidi(docx_path):
-    """Insert <w:bidi/> as the first child of every <w:sectPr>. Idempotent."""
-    tmp = docx_path + '.tmp'
-    zin = zipfile.ZipFile(docx_path)
-    items = {n: zin.read(n) for n in zin.namelist()}
-    zin.close()
-    xml = items['word/document.xml'].decode('utf-8')
-    xml = re.sub(r'(<w:sectPr[^>]*>)(?!<w:bidi/>)', r'\1<w:bidi/>', xml)
-    items['word/document.xml'] = xml.encode('utf-8')
-    with zipfile.ZipFile(tmp, 'w', zipfile.ZIP_DEFLATED) as zout:
-        for n, d in items.items():
-            zout.writestr(n, d)
-    shutil.move(tmp, docx_path)
-    return xml.count('<w:sectPr')
+```bash
+python3 scripts/verify_docx.py output.docx --fix
 ```
 
-Node equivalent if you're in docx-js: same regex over `word/document.xml`
-using `adm-zip` (`zip.readAsText` → replace → `zip.updateFile` → `writeZip`).
-The `(?!<w:bidi/>)` guard keeps it safe to run twice.
+`scripts/verify_docx.py --fix` parses active `<w:sectPr>` elements with
+`xml.parsers.expat` (skipping `<w:sectPrChange>` history), inserts, enables,
+deduplicates, or relocates `<w:bidi/>` into the ECMA-376 slot without
+re-serialising unrelated XML, and rewrites the ZIP with `[Content_Types].xml`
+first. It is idempotent: running it twice on a valid file makes zero edits.
+From Python you can call `scripts.verify_docx.force_section_bidi(items)`
+directly rather than maintaining a separate regex patch.
 
 ### 1.6 Document default styles
 
@@ -505,62 +506,83 @@ python-docx has no first-class RTL API; set the OOXML elements directly.
 
 ```python
 from docx import Document
+from docx.enum.table import WD_TABLE_DIRECTION
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Pt
 
-def _set(el, parent):
-    parent.append(el); return el
+_PPR_AFTER_BIDI = (
+    'w:adjustRightInd', 'w:snapToGrid', 'w:spacing', 'w:ind',
+    'w:contextualSpacing', 'w:mirrorIndents', 'w:suppressOverlap', 'w:jc',
+    'w:textDirection', 'w:textAlignment', 'w:textboxTightWrap', 'w:outlineLvl',
+    'w:divId', 'w:cnfStyle', 'w:rPr', 'w:sectPr', 'w:pPrChange',
+)
+_RPR_AFTER_SZCS = (
+    'w:highlight', 'w:u', 'w:effect', 'w:bdr', 'w:shd', 'w:fitText',
+    'w:vertAlign', 'w:rtl', 'w:cs', 'w:em', 'w:lang', 'w:eastAsianLayout',
+    'w:specVanish', 'w:oMath',
+)
+_TRPR_AFTER_CANT_SPLIT = (
+    'w:trHeight', 'w:tblHeader', 'w:tblCellSpacing', 'w:jc',
+    'w:hidden', 'w:ins', 'w:del', 'w:trPrChange',
+)
+_TRPR_AFTER_TBL_HEADER = _TRPR_AFTER_CANT_SPLIT[2:]
+
+def _ensure(parent, tag, after):
+    """Return existing child <tag> or insert it before the first tag in after."""
+    el = parent.find(qn(tag))
+    if el is None:
+        el = OxmlElement(tag)
+        parent.insert_element_before(el, *after)
+    return el
 
 def rtl_paragraph(p):
     """bidi paragraph; leave w:jc unset (bidi default start = visual right),
     or set start explicitly. NEVER set alignment RIGHT on a bidi paragraph."""
     pPr = p._p.get_or_add_pPr()
-    if pPr.find(qn('w:bidi')) is None:
-        bidi = OxmlElement('w:bidi'); bidi.set(qn('w:val'), '1'); pPr.append(bidi)
-    jc = pPr.find(qn('w:jc'))
-    if jc is None:
-        jc = _set(OxmlElement('w:jc'), pPr)
-    jc.set(qn('w:val'), 'start')
+    _ensure(pPr, 'w:bidi', _PPR_AFTER_BIDI).set(qn('w:val'), '1')
+    pPr.get_or_add_jc().set(qn('w:val'), 'start')
+    return p
 
 def fa_run(p, text, font='Vazirmatn', size=11, bold=False):
     run = p.add_run(text)
     run.bold = bold
+    if bold:
+        run.font.cs_bold = True                            # CS bold (after w:b)
+    run.font.size = Pt(size)
+    run.font.rtl = True                                    # complex-script run
     rPr = run._r.get_or_add_rPr()
-    rFonts = rPr.find(qn('w:rFonts')) or _set(OxmlElement('w:rFonts'), rPr)
+    rFonts = rPr.get_or_add_rFonts()
     for attr in ('w:ascii', 'w:hAnsi', 'w:cs'):
         rFonts.set(qn(attr), font)
-    _set(OxmlElement('w:rtl'), rPr)                       # complex-script run
-    szCs = _set(OxmlElement('w:szCs'), rPr)               # CS size (else tiny/huge)
-    szCs.set(qn('w:val'), str(int(size * 2)))
-    run.font.size = Pt(size)
-    if bold:
-        _set(OxmlElement('w:bCs'), rPr)                    # CS bold
+    _ensure(rPr, 'w:szCs', _RPR_AFTER_SZCS).set(qn('w:val'), str(int(size * 2)))
     return run
 
 def rtl_table(table):
-    tblPr = table._tbl.tblPr
-    if tblPr.find(qn('w:bidiVisual')) is None:
-        tblPr.append(OxmlElement('w:bidiVisual'))          # first col = visual right
+    table.table_direction = WD_TABLE_DIRECTION.RTL         # first col = visual right
 
 def rtl_section(section):
     sectPr = section._sectPr
-    if sectPr.find(qn('w:bidi')) is None:
-        sectPr.append(OxmlElement('w:bidi'))
+    for existing in sectPr.findall(qn('w:bidi')):
+        sectPr.remove(existing)
+    # ECMA-376 CT_SectPr order; python-docx omits w15 from nsmap, so
+    # verify_docx.py --fix handles w15:footnoteColumns when present.
+    sectPr.insert_element_before(
+        OxmlElement('w:bidi'),
+        'w:rtlGutter', 'w:docGrid', 'w:printerSettings', 'w:sectPrChange',
+    )
 
 def keep_with_next(p):
-    pPr = p._p.get_or_add_pPr()
-    pPr.append(OxmlElement('w:keepNext'))
-    pPr.append(OxmlElement('w:keepLines'))
+    p.paragraph_format.keep_with_next = True
+    p.paragraph_format.keep_together = True
 
 def cant_split(row):
     trPr = row._tr.get_or_add_trPr()
-    trPr.append(OxmlElement('w:cantSplit'))
+    _ensure(trPr, 'w:cantSplit', _TRPR_AFTER_CANT_SPLIT)
 
 def repeat_header(row):
     trPr = row._tr.get_or_add_trPr()
-    tblHeader = OxmlElement('w:tblHeader'); tblHeader.set(qn('w:val'), 'true')
-    trPr.append(tblHeader)
+    _ensure(trPr, 'w:tblHeader', _TRPR_AFTER_TBL_HEADER)   # CT_OnOffOnly: omitted = enabled
 ```
 
 Notes that bite in python-docx specifically:
@@ -590,15 +612,17 @@ def persianize_styles(doc, font='Vazirmatn', size=11):
     st = doc.styles['Normal']
     st.font.name = font
     st.font.size = Pt(size)
+    st.font.rtl = True
     rPr = st.element.get_or_add_rPr()
-    rF = rPr.find(qn('w:rFonts'))
-    if rF is None:
-        rF = _set(OxmlElement('w:rFonts'), rPr)
+    rF = rPr.get_or_add_rFonts()
     for a in ('w:ascii', 'w:hAnsi', 'w:cs'):
         rF.set(qn(a), font)                       # cs = the Persian-shaping slot
-    _set(OxmlElement('w:rtl'), rPr)
-    _set(OxmlElement('w:szCs'), rPr).set(qn('w:val'), str(int(size * 2)))
-    _set(OxmlElement('w:bidi'), st.element.get_or_add_pPr())
+    _ensure(rPr, 'w:szCs', _RPR_AFTER_SZCS).set(qn('w:val'), str(int(size * 2)))
+    # python-docx's template tags complex-script text ar-SA: Persian spell-check
+    # and digit shaping need fa-IR.
+    _ensure(rPr, 'w:lang', ('w:eastAsianLayout', 'w:specVanish', 'w:oMath')
+            ).set(qn('w:bidi'), 'fa-IR')
+    _ensure(st.element.get_or_add_pPr(), 'w:bidi', _PPR_AFTER_BIDI)
 
     # Built-in Heading styles: Persian font, bidi, and NO inherited color.
     # Word's Heading 1-4 default to blue — an accent the user never asked for.
@@ -609,15 +633,32 @@ def persianize_styles(doc, font='Vazirmatn', size=11):
             continue
         h.font.name = font
         h.font.color.rgb = RGBColor(0, 0, 0)      # neutral; see SKILL.md visual neutrality
+        h.font.rtl = True
         hr = h.element.get_or_add_rPr()
-        hf = hr.find(qn('w:rFonts'))
-        if hf is None:
-            hf = _set(OxmlElement('w:rFonts'), hr)
+        hf = hr.get_or_add_rFonts()
         for a in ('w:ascii', 'w:hAnsi', 'w:cs'):
             hf.set(qn(a), font)
-        _set(OxmlElement('w:rtl'), hr)
-        _set(OxmlElement('w:bidi'), h.element.get_or_add_pPr())
+        _ensure(h.element.get_or_add_pPr(), 'w:bidi', _PPR_AFTER_BIDI)
 ```
+
+**Ready-made alternative:** `scripts/docx_rtl.py` packages the same
+rules as importable helpers — `persianize_document(doc)` (styles, `fa-IR`, `szCs`/`bCs` twins,
+heading colours removed, section `bidi` in schema order), `add_paragraph(doc, text)` (one run
+per script, so a Latin word inside Persian keeps its own direction) and `add_table(doc, rows)`
+(with `bidiVisual`). Use it when you don't need the fine control of the snippets above:
+
+```python
+import sys; sys.path.insert(0, "scripts")
+from docx import Document
+from docx_rtl import persianize_document, add_paragraph, add_table
+doc = persianize_document(Document())
+add_paragraph(doc, "عنوان گزارش", style="Heading 1")
+add_paragraph(doc, "متن فارسی با واژهٔ React و Python 3.12.")
+add_table(doc, [["نام", "سن"], ["علی", "۳۰"]])
+doc.save("out.docx")   # then: python3 scripts/verify_docx.py out.docx
+```
+
+`verify_docx.py` validates `w:rtl`, `w:cs`, and `w:szCs` at both run level and style level (`styles.xml`), so documents initialized with `persianize_styles()` pass cleanly without requiring redundant inline properties on every single run.
 
 **Numbered and bulleted lists: do NOT use the built-in list styles.**
 `doc.add_paragraph(style='List Number')` writes numbering into `numbering.xml`,
@@ -651,10 +692,125 @@ for section in doc.sections:
             rtl_paragraph(p)
             # rebuild text through fa_run so the cs font/rtl flags exist
 ```
-Page numbers in footers: a Latin field digit flips the line — prefer a Persian
-literal, or accept Latin numerals in the footer only.
+Page numbers in footers: LibreOffice prints a `PAGE` field in Latin digits
+whatever its format switch (`hindiNumbers` included). Set every run of the field
+to `Vazirmatn FD` (bundled: Vazirmatn with ASCII digits drawn as Persian) and use
+a complex field (`fldChar` begin / `instrText` / separate / result / end),
+because LibreOffice drops run formatting inside `w:fldSimple`.
+`scripts/docx_rtl.py` does this: `add_page_number(doc.sections[0])`. A reader
+without Vazirmatn FD installed sees Latin page numbers and nothing else changes,
+so send the PDF when the page numbers matter.
+
+Theme fonts: Word templates and pandoc put `w:asciiTheme`, `w:hAnsiTheme`,
+`w:cstheme` and similar attributes on `w:rFonts`. A theme attribute wins over the
+named font, so Persian text falls back to the theme's font. Delete every
+attribute ending in `theme` (any case) when you set fonts (`docx_rtl.py` does);
+`verify_docx.py` reports `w:cs` fonts that cannot draw Persian.
 
 **Confirm the fix in the output, not the code:** `pdffonts out.pdf` must list
-your Persian font and nothing else. A `DejaVu` or `OpenSymbol` row means a
-glyph fell back — usually a list bullet or a symbol from §1.4.
-`scripts/verify_pdf.py` flags this automatically.
+your Persian font and nothing else (plus `CambriaMath` when the document has
+equations). A `DejaVu` or `OpenSymbol` row on prose means a glyph fell back —
+usually a list bullet or a symbol from §1.4. `scripts/verify_pdf.py` flags this
+automatically.
+
+---
+
+### 6.2 Reports: contents list, English footnotes, dates, text check
+
+All in `scripts/docx_rtl.py`, tested through LibreOffice:
+
+```python
+from docx import Document
+from docx_rtl import (persianize_document, add_toc, add_paragraph, fill_paragraph,
+                      add_english_footnote, add_page_number, keep_order)
+doc = persianize_document(Document())
+add_toc(doc)                                          # «فهرست مطالب», Heading 1–3
+h = add_paragraph(doc, "یافته‌ها", style="Heading 1")
+h.paragraph_format.page_break_before = True           # start the body on a new page
+p = add_paragraph(doc, "تحلیل حساسیت")
+add_english_footnote(p, "Sensitivity Analysis")       # note at the foot of the page
+fill_paragraph(p, " نشان داد که قیمت مهم‌ترین فرض است.")
+add_paragraph(doc, "تلفن " + keep_order("۰۲۱-۱۲۳۴۵۶۷۸") + " است.")
+add_page_number(doc.sections[0])
+doc.save("report.docx")
+```
+
+- **Contents list.** Word builds it when the file opens and asks once whether to update the
+  fields: tell the user to answer yes. LibreOffice's `--convert-to pdf` does **not** build it, so
+  the PDF would show only the placeholder. Make the PDF with
+  `python3 scripts/update_toc.py report.docx report.pdf`. Use it for documents with about four
+  headings or more; a two-page report doesn't need one.
+- **New page after the list:** `page_break_before` on the first body paragraph. A separate paragraph
+  that holds a page break leaves a blank page when the contents exactly fill theirs.
+- **English footnotes:** at the first use of a term the reader may not know; the numbering restarts
+  on each page (`restart_each_page=False` for a template that numbers through).
+- **Dates and grouped numbers:** `add_paragraph` keeps «۱۴۰۵/۰۹/۲۹» and «۱۴۰۵-۰۹-۲۹» in order by
+  itself. Wrap phone numbers and postal codes with `keep_order()`. Never wrap a range.
+- **Did layout change the text?** After moving an approved text into a template:
+  `python3 scripts/compare_docx.py approved.docx final.docx` (or `approved.txt`, one paragraph per
+  line). It compares paragraphs, table cells and footnotes and ignores styling.
+
+## 7. Equations: LaTeX → native Word OMML (`<m:oMath>`)
+
+Writing raw `$x^2 + y^2 = z^2$` into a Word run leaves literal dollar signs in
+the document — Word never auto-compiles `$...$` strings stored in XML. Writing
+Unicode math (`x² + y² = z²`) inside an RTL Persian paragraph fails differently:
+the bidi algorithm reverses operators and parentheses across the Persian line.
+
+Word's native editable equation format is **OMML** (`<m:oMath>` inline,
+`<m:oMathPara>` for display blocks). Bundled `scripts/latex_to_omml.py`
+(Python stdlib only) converts LaTeX math — fractions, roots, sums/integrals,
+limits, matrices, `cases`, `aligned`, accents, Greek letters, `\mathbb`,
+`\mathcal`, and `\text{...}` — directly into valid OMML.
+
+Three RTL rules govern equations in a Persian `.docx`:
+
+1. **Math runs use `Cambria Math` (`ascii`/`hAnsi` only) with `w:rtl="0"`.**
+   Otherwise `Normal` style's Persian font and `<w:rtl/>` from `persianize_styles()`
+   bleed into the equation. Leaving `w:cs` unset on math runs keeps `verify_docx.py`
+   happy unless `\text{...}` actually contains Persian words.
+2. **Display equation paragraphs set `<w:bidi w:val="0"/>`.** Because `Normal`
+   carries `<w:bidi/>`, an unflagged paragraph inherits RTL direction and can
+   mirror the entire formula in RTL-enabled Word installations.
+3. **Numbered display equations («(۱)» or «(۲-۱)») use a 3-column borderless
+   `cantSplit` RTL table** (`15%` empty visual right | `70%` centered LTR
+   `<m:oMathPara>` | `15%` Persian label on the visual left). Mixing an LTR
+   formula and an RTL Persian number in one paragraph either loses true
+   centering or scrambles parentheses around `(۲-۱)`.
+
+### 7.1 In `python-docx`
+
+```python
+from scripts.latex_to_omml import add_inline_math, add_display_math
+
+# Inline equation inside an RTL Persian sentence
+p = doc.add_paragraph()
+rtl_paragraph(p)
+fa_run(p, "ضریب همبستگی از رابطه‌ی ")
+add_inline_math(p, r"r = \frac{\sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum_{i=1}^{n}(x_i - \bar{x})^2 \sum_{i=1}^{n}(y_i - \bar{y})^2}}")
+fa_run(p, " محاسبه می‌شود.")
+
+# Centered LTR display equation (unnumbered)
+add_display_math(doc, r"\sigma^2 = \frac{1}{n - 1} \sum_{i=1}^{n} (x_i - \bar{x})^2")
+
+# Numbered display equation — builds the 3-col borderless cantSplit RTL table
+# Digits in number= or \tag{...} are automatically converted to Persian: "2-1" → "(۲-۱)"
+add_display_math(doc, r"\hat{y}_i = \beta_0 + \sum_{j=1}^{p} \beta_j x_{ij} + \varepsilon_i", number="۲-۱")
+```
+
+### 7.2 From `docx-js`, templates, or CLI (`--docx`)
+
+If you generate the `.docx` in JavaScript (`docx-js`) or from a template, write
+standard LaTeX delimiters in your text runs — `$...$` for inline equations, and
+a standalone `$$...$$` paragraph for display equations (add `\tag{۲-۱}` inside
+`$$...$$` when you want a numbered 3-column equation row) — then run the
+post-processor before `verify_docx.py`:
+
+```bash
+python3 scripts/latex_to_omml.py --docx output.docx
+python3 scripts/verify_docx.py output.docx --expect-font Vazirmatn --fix --sanitize
+```
+
+`verify_docx.py` reports the `<m:oMath>` count and warns if any raw `$...$` or
+`\frac{...}` LaTeX leaked into `<w:t>` runs unconverted, or if an
+`<m:oMathPara>` paragraph inherited RTL direction without `<w:bidi w:val="0"/>`.

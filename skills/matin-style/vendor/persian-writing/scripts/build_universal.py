@@ -7,6 +7,7 @@ Output: universal/persian-writing-universal.md
 Run after ANY edit to SKILL.md or references/.
 """
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -16,7 +17,19 @@ OUT = ROOT / 'universal' / 'persian-writing-universal.md'
 PARTS = [
     ('writing-style.md',    'Writing style: registers & de-AI-ing'),
     ('orthography.md',      'Orthography (نگارش و رسم‌الخط)'),
+    ('styles.md',           'Named styles: خودمونی / معمولی / رسمی'),
+    ('imla-academy.md',     'Spelling: Academy rules (املا)'),
+    ('chat-answers.md',     'Answering in Persian'),
+    ('translation.md',      'Translation: English → Persian'),
+    ('translation-fa-en.md', 'Translation: Persian → English'),
+    ('lexicon.md',          'Lexicon: idioms, terms, hedges'),
+    ('localization.md',     'Localization: app strings & subtitles'),
+    ('neutral-documentation.md', 'Plain documentation, UI strings, errors'),
+    ('locale.md',           'Locale: dates, numbers, currency, politeness'),
+    ('market-copy.md',      'Iranian market copy: claims & microcopy'),
+    ('iran-forms.md',       'Iranian forms: identifiers & validation'),
     ('content-structures.md', 'Content craft: POV, structure, honesty'),
+    ('reports.md',          'Reports (گزارش، امکان‌سنجی، طرح کسب‌وکار)'),
     ('academic.md',         'Academic writing (نگارش علمی)'),
     ('social-channels.md',  'Social channels: Telegram & Instagram'),
     ('seo-copywriting.md',  'SEO writing & copywriting'),
@@ -41,7 +54,7 @@ knowledge, or an attached document, with an instruction like:
 Two adaptations for this edition:
 
 1. **Scripts become checklists.** The full package ships Python scripts
-   (`persian_cleanup.py`, `fa_lint.py`, `verify_pdf.py`). Where the text says
+   (`persian_cleanup.py`, `fa_lint.py`, `verify_pdf.py`, `lookup.py`). Where the text says
    to run them, an AI without code execution applies the same rules manually —
    they are all stated in prose in the Orthography and Writing-style parts.
    An AI WITH code execution should get the full package instead.
@@ -53,6 +66,9 @@ The single most important rule, before any writing: detect the register
 (رسمی / اداری / محاوره / علمی) using the procedure in Part 1 — classify the
 DELIVERABLE, not the tone of the request, and when the text goes to a third
 party and signals conflict, ask one short question instead of guessing.
+
+License (MIT), credits and third-party notices:
+<https://github.com/ali2000hos/persian-writing>
 
 ---
 """
@@ -71,21 +87,40 @@ def drop_files_section(text: str) -> str:
     return re.sub(r'\n## Files\n.*?(?=\n## |\Z)', '\n', text, flags=re.S)
 
 
+# Commands must stay runnable: fenced blocks, and code spans with arguments.
+_COMMAND = re.compile(r'^[ \t]*(`{3,}|~{3,})[^\n]*\n[\s\S]*?^[ \t]*\1[^\n]*$|`[^`\n]+`', re.M)
+
+
 def rewire_paths(text: str) -> str:
     """Point file references at the parts of this document instead."""
+    commands = []
+
+    def _stash(m):
+        if not re.search(r'\s', m.group(0)):
+            return m.group(0)  # a bare path, not a command
+        commands.append(m.group(0))
+        return f'\ue000{len(commands) - 1}\ue001'
+
+    text = _COMMAND.sub(_stash, text)
     for fname, title in PARTS:
         text = text.replace(f'`references/{fname}`', f'the «{title}» part below')
         text = text.replace(f'references/{fname}', f'the «{title}» part below')
         text = text.replace(f'`{fname}`', f'the «{title}» part')
     text = text.replace('`references/cleanup/paknevis-rules.md` + `usage-patterns.md`',
                         'the Orthography part (script docs ship with the full package)')
-    text = re.sub(r'`?scripts/(persian_cleanup|fa_lint|verify_pdf|install_fonts|download_fonts|build_universal)\.(py|sh)`?',
+    text = re.sub(r'`?scripts/(\w+)\.(py|sh)`?',
                   r'the \1 script (full package; chat-only AIs apply the equivalent rules manually)',
                   text)
-    return text
+    return re.sub('\ue000(\\d+)\ue001', lambda m: commands[int(m.group(1))], text)
 
 
 def main():
+    # Windows consoles and pipes often default to cp1252, which has no Persian.
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding='utf-8')
+        except (AttributeError, ValueError):
+            pass
     OUT.parent.mkdir(exist_ok=True)
     chunks = [HEADER]
 

@@ -10,7 +10,7 @@ the user to drop TTFs into the project folder).
 
 | Font | Personality | Use for | Avoid for | Weights |
 |---|---|---|---|---|
-| **Vazirmatn** ★bundled | Neutral, clean, contemporary; the Persian Inter | Body text, UI, documents, anything | — (the safe default) | 9 (Thin–Black) |
+| **Vazirmatn** ★bundled | Neutral, clean, contemporary; the Persian Inter | Body text, UI, documents, anything | — (the safe default) | 5 bundled (Regular, Medium, SemiBold, Bold, Black); 9 in the full release |
 | **Lalezar** ★bundled | Loud, friendly, poster/tabloid display | Headlines, covers, banners, campaign titles | Body text, long headings | 1 |
 | **Shabnam** | Softer, rounder Vazir sibling | Body alternative, friendly docs | — | 5 + FD variants |
 | **Sahel** | Modern, slightly condensed | Headings, dashboards, UI labels | Dense long-form body | 3 + FD |
@@ -18,14 +18,30 @@ the user to drop TTFs into the project folder).
 | **Parastoo** | Bookish, literary, mild serif flavor | Formal letters, literary/academic docs | Modern tech branding | 2 + FD |
 | **Tanha** | Thin, elegant, airy display | Pull quotes, elegant covers, invitations | Body text (too light) | 1 |
 | **Gandom** | Warm, rounded, approachable | Casual brochures, kids/food/lifestyle content | Corporate formal docs | 2 + FD |
+| **IBM Plex Sans Arabic** | Sober, engineered, slightly technical; pairs with a Vazirmatn body without competing | Headings, titles, cover pages of reports | Long body text in that pairing | 7 (github.com/IBM/plex, Google Fonts). In docx, SemiBold is its own family name: `IBM Plex Sans Arabic SemiBold`, set without bold |
 
 ("FD" variants ship with built-in Farsi digit glyphs mapped to ASCII digits —
-prefer real Persian digit characters instead; see orthography.md.)
+prefer real Persian digit characters instead; see orthography.md. The one
+exception is a field the software fills in itself, such as a Word page number:
+the bundled **Vazirmatn FD** exists for that — docx-pdf.md, footers.)
 
 Sources (for `download_fonts.py` or manual download):
-- Vazirmatn: github.com/rastikerdar/vazirmatn (also on Google Fonts)
+- Vazirmatn: github.com/rastikerdar/vazirmatn (also on Google Fonts). Vazirmatn FD
+  is in the release zip under `misc/Farsi-Digits/`.
 - Lalezar: fonts.google.com/specimen/Lalezar (github.com/BornaIz/Lalezar)
 - Others: github.com/rastikerdar/{shabnam,sahel,samim,parastoo,tanha,gandom}-font
+
+### Commercial fonts clients ask for
+
+IRANSans / IRANSansX, Yekan Bakh and Dana are common in Iranian corporate and
+product UI, but they are **commercial**: each needs a license for the site or
+app. Ask whether the client holds one before using them; never bundle or embed
+them from an unlicensed source. The free OFL families above are the default.
+
+On the web, load one text family and at most one display family, in `woff2`,
+subset to Arabic script + Latin, and give the stack a Latin-capable fallback
+(Vazirmatn covers both scripts). Never let Persian fall back to Inter, Roboto
+or `system-ui` alone: the browser mixes fonts mid-word.
 
 ## Pairings that work
 

@@ -22,9 +22,9 @@ The files in `skills/matin-style/vendor/` are text copies of public skills. Each
 
 ## persian-writing
 
-- Source: [ali2000hos/persian-writing](https://github.com/ali2000hos/persian-writing), version 1.3.0
+- Source: [ali2000hos/persian-writing](https://github.com/ali2000hos/persian-writing), version 2.1.1
 - Copyright (c) 2026 persian-writing contributors
-- License: MIT, see [skills/matin-style/vendor/persian-writing/LICENSE](skills/matin-style/vendor/persian-writing/LICENSE). Its fonts are under SIL OFL upstream and are not included here.
+- License: MIT, see [skills/matin-style/vendor/persian-writing/LICENSE](skills/matin-style/vendor/persian-writing/LICENSE). Its fonts are under SIL OFL upstream and are not included here. Additional MIT-licensed material is credited in [skills/matin-style/vendor/persian-writing/THIRD_PARTY_NOTICES.md](skills/matin-style/vendor/persian-writing/THIRD_PARTY_NOTICES.md).
 
 ## tdd
 
@@ -58,7 +58,7 @@ The files in `skills/matin-style/vendor/` are text copies of public skills. Each
 
 ## agent-browser
 
-- Source: [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) at [e461e8e](https://github.com/vercel-labs/agent-browser/tree/e461e8e92fc8b90d1952259f52b0351045ee6594)
+- Source: [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) at [e8d8cd2](https://github.com/vercel-labs/agent-browser/tree/e8d8cd2531f4b945c2d442b23cdadad7f80d3b80)
 - Copyright 2025 Vercel Inc.
 - License: Apache-2.0, see [skills/matin-style/vendor/agent-browser/LICENSE](skills/matin-style/vendor/agent-browser/LICENSE)
 
