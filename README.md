@@ -36,7 +36,7 @@ The agent always reads the core rules, then only the frontend, backend, DevOps, 
 | Domain | Covers |
 |---|---|
 | [Core](skills/matin-style/references/core/index.md) | Communication, Git, testing, security, workflow |
-| [Frontend](skills/matin-style/references/frontend/index.md) | UI, components, accessibility; [design](skills/matin-style/references/frontend/design.md), [performance](skills/matin-style/references/frontend/performance.md) |
+| [Frontend](skills/matin-style/references/frontend/index.md) | UI, components, accessibility; [design](skills/matin-style/references/frontend/design.md), [performance](skills/matin-style/references/frontend/performance.md), [polish](skills/matin-style/references/frontend/polish.md) |
 | [Backend](skills/matin-style/references/backend/index.md) | Services, logging, config; [APIs](skills/matin-style/references/backend/api.md), [databases](skills/matin-style/references/backend/database.md), [.NET](skills/matin-style/references/backend/dotnet.md) |
 | [Mobile](skills/matin-style/references/mobile/index.md) | Native and cross-platform apps |
 | [DevOps](skills/matin-style/references/devops/index.md) | CI/CD, deploys, containers, infrastructure |
@@ -72,6 +72,17 @@ Each folder in `vendor/` contains the upstream text, its license, and an `UPSTRE
 | strix | [usestrix/strix](https://github.com/usestrix/strix) | [0477eb6](https://github.com/usestrix/strix/tree/0477eb6ddb73f99919953f5784063da18a910fef) | [Apache-2.0](skills/matin-style/vendor/strix/LICENSE) | Security testing (needs the Strix CLI) |
 | glisse | [0kzh/glisse](https://github.com/0kzh/glisse) | [d0626ab](https://github.com/0kzh/glisse/tree/d0626ab113fadefb6929ab5d9c21221aa0aa6540) | [MIT](skills/matin-style/vendor/glisse/LICENSE) | Glass and Liquid Glass UI |
 | claude-seo | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | [63e1a59](https://github.com/AgriciDaniel/claude-seo/tree/63e1a5905c709e2149f0143d6c29b67892baa140) | [MIT](skills/matin-style/vendor/claude-seo/LICENSE) | SEO audits and SEO work |
+| make-interfaces-feel-better | [jakubkrehel/make-interfaces-feel-better](https://github.com/jakubkrehel/make-interfaces-feel-better) | [120bddc](https://github.com/jakubkrehel/make-interfaces-feel-better/tree/120bddc4ccd092115d1d1db3df43f89b5b274f2c) | [MIT](skills/matin-style/vendor/make-interfaces-feel-better/LICENSE) | Final UI polish reviews |
+| docx | [anthropics/skills](https://github.com/anthropics/skills) | [719bc4d](https://github.com/anthropics/skills/tree/719bc4d770751e89b8937629f83a2f87bcdef070) | [Apache-2.0](skills/matin-style/vendor/docx/LICENSE) | Word documents (.docx, .dotx) |
+| pdf | [anthropics/skills](https://github.com/anthropics/skills) | [719bc4d](https://github.com/anthropics/skills/tree/719bc4d770751e89b8937629f83a2f87bcdef070) | [Apache-2.0](skills/matin-style/vendor/pdf/LICENSE) | PDF files |
+| pptx | [anthropics/skills](https://github.com/anthropics/skills) | [719bc4d](https://github.com/anthropics/skills/tree/719bc4d770751e89b8937629f83a2f87bcdef070) | [Apache-2.0](skills/matin-style/vendor/pptx/LICENSE) | PowerPoint files (.pptx) |
+| xlsx | [anthropics/skills](https://github.com/anthropics/skills) | [719bc4d](https://github.com/anthropics/skills/tree/719bc4d770751e89b8937629f83a2f87bcdef070) | [Apache-2.0](skills/matin-style/vendor/xlsx/LICENSE) | Excel spreadsheets (.xlsx) |
+| mcp-builder | [anthropics/skills](https://github.com/anthropics/skills) | [719bc4d](https://github.com/anthropics/skills/tree/719bc4d770751e89b8937629f83a2f87bcdef070) | [Apache-2.0](skills/matin-style/vendor/mcp-builder/LICENSE) | Building MCP servers |
+| marketingskills | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | [47035bb](https://github.com/coreyhaines31/marketingskills/tree/47035bbd89c1b472dc54c011189d234d68e9c234) | [MIT](skills/matin-style/vendor/marketingskills/LICENSE) | Copywriting, CRO, ads, launches, social marketing, onboarding, pricing |
+| claude-ads | [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) | [c2b4bd3](https://github.com/AgriciDaniel/claude-ads/tree/c2b4bd3f2194a4d8de8b9f015d9806b0cb71f9e8) | [MIT](skills/matin-style/vendor/claude-ads/LICENSE) | Paid ads audits and analysis |
+| social-media-skills | [charlie947/social-media-skills](https://github.com/charlie947/social-media-skills) | [069809d](https://github.com/charlie947/social-media-skills/tree/069809d9f43c5062218085a76e01a68ca1803536) | [MIT](skills/matin-style/vendor/social-media-skills/LICENSE) | Social media content and strategy |
+| humanizer | [blader/humanizer](https://github.com/blader/humanizer) | [4440bf2](https://github.com/blader/humanizer/tree/4440bf266fc1958ed52729e830c0c9139f6dbfc3) | [MIT](skills/matin-style/vendor/humanizer/LICENSE) | Humanizing an existing English draft, only when asked |
+| caveman | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | [95227c7](https://github.com/JuliusBrussee/caveman/tree/95227c7c981aa64e97c2398cb3d704e2612fe4b7) | [Apache-2.0](skills/matin-style/vendor/caveman/LICENSE) | Terse, token-saving output, only when explicitly asked |
 
 [no-ai-tells](skills/matin-style/vendor/no-ai-tells/SKILL.md) is my own skill for removing AI tells from text, slides, and commits.
 

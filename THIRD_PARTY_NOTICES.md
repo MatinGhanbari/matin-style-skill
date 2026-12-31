@@ -154,3 +154,66 @@ genjutsu also contains material from other authors under their own terms; their 
 - Source: [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) at [63e1a59](https://github.com/AgriciDaniel/claude-seo/tree/63e1a5905c709e2149f0143d6c29b67892baa140)
 - Copyright (c) 2026 agricidaniel
 - License: MIT, see [skills/matin-style/vendor/claude-seo/LICENSE](skills/matin-style/vendor/claude-seo/LICENSE)
+
+## make-interfaces-feel-better
+
+- Source: [jakubkrehel/make-interfaces-feel-better](https://github.com/jakubkrehel/make-interfaces-feel-better) at [120bddc](https://github.com/jakubkrehel/make-interfaces-feel-better/tree/120bddc4ccd092115d1d1db3df43f89b5b274f2c)
+- Copyright (c) 2026 Jakub Krehel
+- License: MIT, see [skills/matin-style/vendor/make-interfaces-feel-better/LICENSE](skills/matin-style/vendor/make-interfaces-feel-better/LICENSE)
+
+## docx
+
+- Source: [anthropics/skills](https://github.com/anthropics/skills) at [719bc4d](https://github.com/anthropics/skills/tree/719bc4d770751e89b8937629f83a2f87bcdef070)
+- License: Apache-2.0, see [skills/matin-style/vendor/docx/LICENSE](skills/matin-style/vendor/docx/LICENSE)
+
+## pdf
+
+- Source: [anthropics/skills](https://github.com/anthropics/skills) at [719bc4d](https://github.com/anthropics/skills/tree/719bc4d770751e89b8937629f83a2f87bcdef070)
+- License: Apache-2.0, see [skills/matin-style/vendor/pdf/LICENSE](skills/matin-style/vendor/pdf/LICENSE)
+
+## pptx
+
+- Source: [anthropics/skills](https://github.com/anthropics/skills) at [719bc4d](https://github.com/anthropics/skills/tree/719bc4d770751e89b8937629f83a2f87bcdef070)
+- License: Apache-2.0, see [skills/matin-style/vendor/pptx/LICENSE](skills/matin-style/vendor/pptx/LICENSE)
+
+## xlsx
+
+- Source: [anthropics/skills](https://github.com/anthropics/skills) at [719bc4d](https://github.com/anthropics/skills/tree/719bc4d770751e89b8937629f83a2f87bcdef070)
+- License: Apache-2.0, see [skills/matin-style/vendor/xlsx/LICENSE](skills/matin-style/vendor/xlsx/LICENSE)
+
+## mcp-builder
+
+- Source: [anthropics/skills](https://github.com/anthropics/skills) at [719bc4d](https://github.com/anthropics/skills/tree/719bc4d770751e89b8937629f83a2f87bcdef070)
+- License: Apache-2.0, see [skills/matin-style/vendor/mcp-builder/LICENSE](skills/matin-style/vendor/mcp-builder/LICENSE)
+
+## marketingskills
+
+- Source: [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) at [47035bb](https://github.com/coreyhaines31/marketingskills/tree/47035bbd89c1b472dc54c011189d234d68e9c234)
+- Copyright (c) 2025 Corey Haines
+- License: MIT, see [skills/matin-style/vendor/marketingskills/LICENSE](skills/matin-style/vendor/marketingskills/LICENSE)
+
+## claude-ads
+
+- Source: [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) at [c2b4bd3](https://github.com/AgriciDaniel/claude-ads/tree/c2b4bd3f2194a4d8de8b9f015d9806b0cb71f9e8)
+- Copyright (c) 2026 Daniel Agrici (AgriciDaniel)
+- License: MIT, see [skills/matin-style/vendor/claude-ads/LICENSE](skills/matin-style/vendor/claude-ads/LICENSE)
+
+## social-media-skills
+
+- Source: [charlie947/social-media-skills](https://github.com/charlie947/social-media-skills) at [069809d](https://github.com/charlie947/social-media-skills/tree/069809d9f43c5062218085a76e01a68ca1803536)
+- Copyright (c) 2026 Charlie Hills
+- License: MIT, see [skills/matin-style/vendor/social-media-skills/LICENSE](skills/matin-style/vendor/social-media-skills/LICENSE)
+
+## humanizer
+
+- Source: [blader/humanizer](https://github.com/blader/humanizer) at [4440bf2](https://github.com/blader/humanizer/tree/4440bf266fc1958ed52729e830c0c9139f6dbfc3)
+- Copyright (c) 2025 Siqi Chen
+- License: MIT, see [skills/matin-style/vendor/humanizer/LICENSE](skills/matin-style/vendor/humanizer/LICENSE)
+
+## caveman
+
+- Source: [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) at [95227c7](https://github.com/JuliusBrussee/caveman/tree/95227c7c981aa64e97c2398cb3d704e2612fe4b7)
+- Copyright 2026 Julius Brussee
+- License: Apache-2.0, see [skills/matin-style/vendor/caveman/LICENSE](skills/matin-style/vendor/caveman/LICENSE)
+
+The upstream NOTICE file is retained at [skills/matin-style/vendor/caveman/NOTICE](skills/matin-style/vendor/caveman/NOTICE).
