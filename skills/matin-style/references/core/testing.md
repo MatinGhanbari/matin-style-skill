@@ -11,5 +11,6 @@
 - Add visual regression tests (screenshot comparison) for important UI. Why: unintended visual changes are caught before release.
 - Run an automated smoke test after every deploy. Why: a broken deploy is caught in minutes, not by users.
 - Build test data with builders or factories that have sensible defaults. Why: tests stay short and show only the values that matter.
+- Use real photos and real data in tests, and clearly mark test records as tests while keeping them separate from real records. Why: realistic inputs catch real failures and test data never mixes with live data.
 - Add contract tests between services that talk to each other. Why: an API change that breaks a consumer is caught before deploy.
 - Keep the test suite fast and able to run in parallel. Why: slow suites get skipped.

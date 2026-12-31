@@ -18,6 +18,7 @@ Read this file for any frontend task, then only the topic files the task needs.
 - Show money amounts with the locale's thousands separators, and while the user types an amount, show it in words in the UI language with the currency below the field. Why: large numbers are easy to mistype by a digit.
 - Make every interactive element reachable by keyboard with a visible focus style, give every form field a label, and give every meaningful image an `alt` text. Why: keyboard and screen-reader users can use the site, and search engines understand the content better.
 - Give every public page a unique `title`, a `meta description`, a `canonical` link, and structured data (JSON-LD) where it fits. Why: search engines and AI answers can find, understand, and cite the page.
+- Include the public content and SEO essentials in the initial HTML of public pages, and choose interactive rendering based on what each page or section needs. Why: search engines read the first HTML response, and pages carry only the interactivity they need.
 - Write CSS mobile-first: base styles for small screens, then `min-width` media queries for larger ones. Why: mobile stays the default path and layouts scale up cleanly.
 - Disable a form's submit button and show progress while its request is in flight. Why: double clicks must not send duplicate submissions.
 - Wrap independent parts of the UI in error boundaries with a small fallback. Why: one failing part must not blank the whole page.
