@@ -29,7 +29,7 @@ Per-agent commands (Claude Code, Cursor, Codex), Windows, updating and uninstall
 - "Build this page, matin style."
 - "Add to matin style: ..."
 
-The agent always reads the core rules, then only the frontend, backend, DevOps, or presentation rules the task needs.
+The agent always reads the core rules, then only the frontend, backend, DevOps, or presentation rules the task needs. Routes to vendored skills live in [vendor/index.md](skills/matin-style/vendor/index.md), which is opened only when a task might need one.
 
 ## What's inside
 
@@ -91,7 +91,7 @@ Heavy assets such as images, fonts, videos, and audio were not copied; get them 
 ## Make it yours
 
 Fork it, rename the folder and the `name` field in `SKILL.md`, and replace the files in `references/`.
-To add a rule, follow [adding-rules.md](skills/matin-style/references/meta/adding-rules.md) and run `python scripts/check.py`.
+To add a rule, follow [adding-rules.md](skills/matin-style/references/meta/adding-rules.md) and run `python scripts/check.py`. A monthly [Upstream workflow](.github/workflows/upstream.yml) reports vendored skills that are behind their upstream repository.
 
 ## License
 

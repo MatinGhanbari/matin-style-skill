@@ -18,5 +18,6 @@ If you cannot tell which one you are in, ask.
    New domain: create `references/<domain>/index.md` and add a row to `SKILL.md`.
 7. Keep each file short (about 100 lines). Split it if it grows.
 8. Never add secrets, tokens, or private names: this repository is public.
-9. Run `python scripts/check.py` from the repository root.
-10. Show the user the diff.
+9. Routes to vendored skills go in `vendor/index.md`, one row per skill in its area table, not in `SKILL.md`. A new vendored skill also needs a LICENSE file and an UPSTREAM file in its folder, and an entry in the third-party notices at the repository root.
+10. Run `python scripts/check.py` from the repository root. It also runs the routing tests in `tests/routing.json`, and checks the 100-line limit, vendored license and upstream files, `vendor/index.md` rows, links, BOM, and CRLF.
+11. Show the user the diff.

@@ -18,69 +18,21 @@ Once per session, before the first task, compare the installed copy with GitHub:
 ## Route
 
 1. Always read `references/core/index.md`.
-2. Then read only what the task needs:
+2. Then read only the area index for the task:
 
 | Task involves | Read |
 |---|---|
-| UI, components, styling, browser code | `references/frontend/index.md` |
+| UI, components, styling, browser code, SEO | `references/frontend/index.md` |
 | APIs, services, databases, server code | `references/backend/index.md` |
 | Mobile apps (Android, iOS, cross-platform) | `references/mobile/index.md` |
 | CI/CD pipelines, deploys, containers, infrastructure | `references/devops/index.md` |
 | Slides, decks, architecture diagrams | `references/presentation/index.md` |
 | Adding or editing a matin-style rule | `references/meta/adding-rules.md` |
 
-Each area `index.md` has its own table of topic files; read only the topics the task touches. A full-stack task needs both frontend and backend. If no row matches, use core only.
+Each area index has its own table of topic files; read only the topics the task touches. A full-stack task needs both frontend and backend. If no row matches, use core only.
 Do not open the other folders "just in case".
 
-## Vendored skills
-
-Text copies of public skills live in `vendor/`, each with its upstream LICENSE and an UPSTREAM file naming the source commit. Heavy assets were not copied; fetch them from upstream if needed.
-
-| Use for | Read |
-|---|---|
-| Complex, multi-step tasks: interview to settle the plan | `vendor/grill-me/skills/productivity/grill-me/SKILL.md` (delegates to `grilling`) |
-| Complex, multi-step tasks, when complexity is high | `vendor/superpowers/skills/using-superpowers/SKILL.md` |
-| Writing or changing any code |  `vendor/ponytail/skills/ponytail/SKILL.md` |
-| Writing or editing text, slides, or commit messages | `vendor/no-ai-tells/SKILL.md` |
-| Written Persian deliverables (not chat replies) | `vendor/persian-writing/SKILL.md` |
-| Asking about TDD before new code; test-first when the user agrees | `vendor/tdd/SKILL.md` |
-| Improving an existing codebase | `vendor/improve-codebase-architecture/SKILL.md` |
-| Specialized tasks: finding a specialist skill, after the user agrees | `vendor/find-skills/SKILL.md` |
-| Browser work, after the user agrees | `vendor/agent-browser/SKILL.md` |
-| Reverse engineering | `vendor/rea/SKILL.md` |
-| All frontend work | `vendor/frontend-design/SKILL.md` |
-| React or Next.js code | `vendor/vercel-react-best-practices/SKILL.md` |
-| Short promotional videos | `vendor/brag/skills/brag/SKILL.md` |
-| Product films, feature demos, and explainer videos | `vendor/cinetic/skills/cinetic-studio/SKILL.md` |
-| Security testing or pentesting the user's own app, API, or code (suggest Strix first) | `vendor/strix/skills/<matching-skill>/SKILL.md` |
-| Frontend work with no design provided | `vendor/taste-skill/skills/taste-skill/SKILL.md` |
-| 3D web: three.js, React Three Fiber, WebGL or WebGPU scenes | `vendor/threejs-skills/README.md` to pick topics, then only the matching `vendor/threejs-skills/skills/threejs-<topic>/SKILL.md` |
-| Glass UI: glassmorphism, frosted glass, or Liquid Glass | `vendor/glisse/skills/glisse/SKILL.md` |
-| SEO audits and SEO work (technical SEO, Core Web Vitals, schema, GEO, local, ecommerce, hreflang) | `vendor/claude-seo/skills/seo/SKILL.md` (hub), then only the matching `vendor/claude-seo/skills/seo-<topic>/SKILL.md` |
-| Final UI polish reviews (details that make an interface feel better) | `vendor/make-interfaces-feel-better/skills/make-interfaces-feel-better/SKILL.md` |
-| Word documents (.docx, .dotx) | `vendor/docx/skills/docx/SKILL.md` |
-| PDF files | `vendor/pdf/skills/pdf/SKILL.md` |
-| PowerPoint files (.pptx) | `vendor/pptx/skills/pptx/SKILL.md` |
-| Excel spreadsheets (.xlsx) | `vendor/xlsx/skills/xlsx/SKILL.md` |
-| Building an MCP server | `vendor/mcp-builder/skills/mcp-builder/SKILL.md` |
-| Marketing copywriting | `vendor/marketingskills/skills/copywriting/SKILL.md` |
-| Conversion rate optimization for pages and forms (CRO) | `vendor/marketingskills/skills/cro/SKILL.md` |
-| Paid ad campaigns and strategy | `vendor/marketingskills/skills/ads/SKILL.md` |
-| Ad creative: ad copy, visuals, and creative testing | `vendor/marketingskills/skills/ad-creative/SKILL.md` |
-| Product or feature launches | `vendor/marketingskills/skills/launch/SKILL.md` |
-| Social media marketing plans | `vendor/marketingskills/skills/social/SKILL.md` |
-| User onboarding and activation | `vendor/marketingskills/skills/onboarding/SKILL.md` |
-| Pricing and packaging | `vendor/marketingskills/skills/pricing/SKILL.md` |
-| Paid ads audits and analysis | `vendor/claude-ads/plugins/paid-ads/skills/ads/SKILL.md` (hub), then only the matching `vendor/claude-ads/plugins/paid-ads/skills/ads-<topic>/SKILL.md` |
-| Social media content and strategy | the matching skill under `vendor/social-media-skills/skills/` |
-| Humanizing an existing English draft, only when the user asks (no-ai-tells stays the default) | `vendor/humanizer/skills/humanizer/SKILL.md` |
-| Terse, token-saving output, only when the user explicitly asks; never by default | `vendor/caveman/skills/caveman/SKILL.md` |
-| Before writing any animation, transition, or micro-interaction | `vendor/motion-design/skills/motion-design/SKILL.md` |
-| Animation that needs timelines, scroll-driven effects, or complex sequences CSS cannot do | `vendor/gsap-skills/skills/gsap-core/SKILL.md`, then only the matching `vendor/gsap-skills/skills/gsap-<topic>/SKILL.md` |
-| The user gives reference sites, images, or screenshots to match | `vendor/design-dna/SKILL.md` |
-| Building a whole site from scratch or a full redesign, after the user agrees | `vendor/genjutsu/skills/bunshin/SKILL.md` |
-
-Where a vendored skill conflicts with matin-style, matin-style wins. For example: ask one question at a time, never push or deploy without OK, and never rebase or force push.
+3. Open `vendor/index.md` only when the task might need a vendored skill: a skill named by core or an area file, or work such as writing, design, animation, 3D, video, documents, spreadsheets, SEO, marketing, ads, social content, security testing, or a complex multi-step task. Then load only the one skill that matches.
 
 ## Suggested tools
 
@@ -96,5 +48,7 @@ Where a vendored skill conflicts with matin-style, matin-style wins. For example
 1. What the user asks for right now
 2. The conventions of the current project
 3. matin-style
+4. Vendored skills
 
+See `references/core/workflow.md` for precedence and for choosing skills.
 A section with no rules yet means no preference: use normal good judgment and do not invent one.

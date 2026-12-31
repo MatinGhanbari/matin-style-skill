@@ -7,6 +7,7 @@ Read this file for any backend task, then only the topic files the task needs.
 | HTTP APIs: endpoints, requests, responses, webhooks | `api.md` |
 | Database schema, queries, ORMs, migrations | `database.md` |
 | .NET, EF Core | `dotnet.md` |
+| Building an MCP server | `../../vendor/index.md` |
 
 ## All backends
 

@@ -8,6 +8,7 @@ Read this file for any frontend task, then only the topic files the task needs.
 | Page speed, assets, loading, large lists | `performance.md` |
 | Final UI polish: surfaces, truncation, icons, interaction feedback, loading details, motion details | `polish.md` |
 | SEO audits and SEO work (technical SEO, Core Web Vitals, schema, GEO, local, ecommerce, hreflang) | `../../vendor/claude-seo/skills/seo/SKILL.md` |
+| A vendored skill for design, animation, 3D, glass, video, or UI polish | `../../vendor/index.md` |
 
 ## All frontends
 
