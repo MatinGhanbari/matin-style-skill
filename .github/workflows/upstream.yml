@@ -1,0 +1,59 @@
+name: Upstream
+
+on:
+  schedule:
+    - cron: "0 6 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  upstream:
+    runs-on: ubuntu-latest
+    steps:
+      # actions/checkout does not support SHA-256 repositories yet, so fetch with plain git.
+      - name: Check out
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "https://github.com/${{ github.repository }}.git"
+          git fetch --depth 1 origin "${{ github.ref }}"
+          git checkout --detach FETCH_HEAD
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Check vendored skills against upstream
+        id: check
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          python scripts/check_upstream.py
+          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
+      - name: Open, update, or close the tracking issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BEHIND: ${{ steps.check.outputs.behind }}
+          EXIT_CODE: ${{ steps.check.outputs.exit_code }}
+          REPORT: ${{ steps.check.outputs.report }}
+        run: |
+          title="Vendored skills behind upstream"
+          number=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$title\" in:title" --json number,title --jq ".[] | select(.title == \"$title\") | .number" | head -n 1)
+          if [ "$EXIT_CODE" = "2" ]; then
+            echo "Upstream check failed; leaving issues unchanged."
+            exit 1
+          fi
+          if [ "${BEHIND:-0}" -gt 0 ]; then
+            body=$(printf "These vendored skills are behind their upstream repository. This issue only reports; vendored files are never updated automatically.\n\n%s\n" "$REPORT")
+            if [ -n "$number" ]; then
+              gh issue edit "$number" --repo "$GITHUB_REPOSITORY" --body "$body"
+            else
+              gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body"
+            fi
+          elif [ -n "$number" ]; then
+            gh issue close "$number" --repo "$GITHUB_REPOSITORY" --comment "All vendored skills are current with upstream."
+          else
+            echo "All vendored skills are current; no issue to close."
+          fi
+

@@ -217,3 +217,8 @@ genjutsu also contains material from other authors under their own terms; their 
 - License: Apache-2.0, see [skills/matin-style/vendor/caveman/LICENSE](skills/matin-style/vendor/caveman/LICENSE)
 
 The upstream NOTICE file is retained at [skills/matin-style/vendor/caveman/NOTICE](skills/matin-style/vendor/caveman/NOTICE).
+
+## no-ai-tells
+
+- Source: Matin Ghanbari's own skill (local copy), no external upstream. See [skills/matin-style/vendor/no-ai-tells/UPSTREAM.md](skills/matin-style/vendor/no-ai-tells/UPSTREAM.md).
+- License: MIT, the license of this repository, see [skills/matin-style/vendor/no-ai-tells/LICENSE](skills/matin-style/vendor/no-ai-tells/LICENSE).

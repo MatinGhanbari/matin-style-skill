@@ -1,0 +1,65 @@
+{
+  "tasks": [
+    {
+      "task": "build a REST API with EF Core",
+      "keyword": "API",
+      "expect": ["references/backend/index.md", "references/backend/api.md", "references/backend/dotnet.md", "vendor/ponytail/skills/ponytail/SKILL.md"]
+    },
+    {
+      "task": "landing page with scroll animations",
+      "keyword": "animation",
+      "expect": ["references/frontend/index.md", "references/frontend/design.md", "vendor/index.md", "vendor/motion-design/skills/motion-design/SKILL.md", "vendor/gsap-skills/skills/gsap-core/SKILL.md"]
+    },
+    {
+      "task": "3D product viewer",
+      "keyword": "3D",
+      "expect": ["references/frontend/index.md", "references/frontend/design.md", "vendor/index.md", "vendor/threejs-skills/README.md"]
+    },
+    {
+      "task": "glass UI card",
+      "keyword": "glass",
+      "expect": ["references/frontend/index.md", "references/frontend/design.md", "vendor/index.md", "vendor/glisse/skills/glisse/SKILL.md"]
+    },
+    {
+      "task": "write a Persian blog post",
+      "keyword": "Persian",
+      "expect": ["references/core/communication.md", "vendor/persian-writing/SKILL.md", "vendor/no-ai-tells/SKILL.md"]
+    },
+    {
+      "task": "SEO audit of a site",
+      "keyword": "SEO",
+      "expect": ["references/frontend/index.md", "vendor/claude-seo/skills/seo/SKILL.md"]
+    },
+    {
+      "task": "product demo video",
+      "keyword": "demo",
+      "expect": ["vendor/index.md", "vendor/cinetic/skills/cinetic-studio/SKILL.md"]
+    },
+    {
+      "task": "security test my app",
+      "keyword": "security testing",
+      "expect": ["vendor/index.md", "vendor/strix/skills/"]
+    },
+    {
+      "task": "Excel report",
+      "keyword": "Excel",
+      "expect": ["vendor/index.md", "vendor/xlsx/skills/xlsx/SKILL.md"]
+    },
+    {
+      "task": "React Native offline screen",
+      "keyword": "Mobile",
+      "expect": ["references/mobile/index.md", "references/frontend/index.md"]
+    },
+    {
+      "task": "polish this UI before release",
+      "keyword": "polish",
+      "expect": ["references/frontend/index.md", "references/frontend/polish.md", "vendor/make-interfaces-feel-better/skills/make-interfaces-feel-better/SKILL.md"]
+    },
+    {
+      "task": "CI pipeline",
+      "keyword": "CI",
+      "expect": ["references/devops/index.md"]
+    }
+  ]
+}
+
