@@ -33,4 +33,5 @@
 - Prefer proven, well-known technology over new or niche tools. Why: it is better documented, better supported, and easier to hire for.
 - When unsure about an API or library, read its official docs for the exact version in use. Why: APIs change between versions, and memory can be outdated.
 - At the end of a task, report a short summary of the changes and the files changed. Why: the user can review quickly.
+- When a task is finished, ask the user whether to run retro (`vendor/retro`); run it only if they say OK, never automatically. Why: a retrospective is optional and the user decides.
 - Give every project a README that explains how to install and run it in a few short steps. Why: anyone can start the project without asking.

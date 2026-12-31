@@ -9,4 +9,4 @@ Applies to every task. Read the topic file only when it is relevant.
 | Fixing a bug, writing tests | `testing.md` |
 | Handling secrets or credentials | `security.md` |
 | Writing or changing code | `code.md` |
-| Choosing skills, tools, or workflows | `workflow.md` |
+| Choosing skills, tools, or workflows; finishing a task | `workflow.md` |

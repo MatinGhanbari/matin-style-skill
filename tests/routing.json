@@ -43,7 +43,7 @@
     {
       "task": "Excel report",
       "keyword": "Excel",
-      "expect": ["vendor/index.md", "vendor/xlsx/skills/xlsx/SKILL.md"]
+      "expect": ["vendor/index-content.md", "vendor/xlsx/skills/xlsx/SKILL.md"]
     },
     {
       "task": "React Native offline screen",
@@ -59,6 +59,16 @@
       "task": "CI pipeline",
       "keyword": "CI",
       "expect": ["references/devops/index.md"]
+    },
+    {
+      "task": "edit this video and add captions",
+      "keyword": "captions",
+      "expect": ["vendor/index.md", "vendor/hyperframes/skills/hyperframes/SKILL.md"]
+    },
+    {
+      "task": "make a React/Remotion video",
+      "keyword": "React/Remotion",
+      "expect": ["vendor/index.md"]
     }
   ]
 }

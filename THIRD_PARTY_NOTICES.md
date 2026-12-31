@@ -222,3 +222,20 @@ The upstream NOTICE file is retained at [skills/matin-style/vendor/caveman/NOTIC
 
 - Source: Matin Ghanbari's own skill (local copy), no external upstream. See [skills/matin-style/vendor/no-ai-tells/UPSTREAM.md](skills/matin-style/vendor/no-ai-tells/UPSTREAM.md).
 - License: MIT, the license of this repository, see [skills/matin-style/vendor/no-ai-tells/LICENSE](skills/matin-style/vendor/no-ai-tells/LICENSE).
+
+## hyperframes
+
+- Source: [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) at [55c9292](https://github.com/heygen-com/hyperframes/tree/55c9292a833dfe36bfc8c906b252c5450185b479)
+- License: Apache-2.0, see [skills/matin-style/vendor/hyperframes/LICENSE](skills/matin-style/vendor/hyperframes/LICENSE)
+
+## retro
+
+- Source: [mattpocock/skills](https://github.com/mattpocock/skills) at [558baad](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581)
+- Copyright (c) 2026 Matt Pocock
+- License: MIT, see [skills/matin-style/vendor/retro/LICENSE](skills/matin-style/vendor/retro/LICENSE)
+
+## writing-for-agents
+
+- Source: [mattpocock/skills](https://github.com/mattpocock/skills) at [558baad](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581)
+- Copyright (c) 2026 Matt Pocock
+- License: MIT, see [skills/matin-style/vendor/writing-for-agents/LICENSE](skills/matin-style/vendor/writing-for-agents/LICENSE)

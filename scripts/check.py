@@ -69,7 +69,7 @@ def resolve(page, link):
 
 def is_vendored(p):
     p = p.resolve()
-    return vendor in p.parents and p != vendor_index
+    return vendor in p.parents and not (p.resolve().parent == vendor and p.suffix == ".md")
 
 
 seen, queue = set(), [skill / "SKILL.md"]
@@ -102,7 +102,8 @@ if vendor_index.resolve() not in seen:
 
 # Line limit: matin-style's own markdown files stay at about 100 lines.
 LIMIT = 100
-own_md = [skill / "SKILL.md", vendor_index] + sorted((skill / "references").rglob("*.md"))
+vendor_indexes = [vendor_index] + sorted(q for q in vendor.glob("*.md") if q != vendor_index)
+own_md = [skill / "SKILL.md"] + vendor_indexes + sorted((skill / "references").rglob("*.md"))
 for f in own_md:
     if f.is_file():
         n = len(f.read_text(encoding="utf-8").splitlines())
@@ -120,7 +121,7 @@ for d in vendor_dirs:
 # vendor/index.md lists every vendored skill, and every row points to an existing path.
 rows = {}
 if vendor_index.is_file():
-    for line in vendor_index.read_text(encoding="utf-8").splitlines():
+    for line in [l for q in vendor_indexes for l in q.read_text(encoding="utf-8").splitlines()]:
         m = re.match(r"\|\s*([\w.-]+)\s*\|.*\|\s*`([^`]+)`\s*\|\s*$", line)
         if m and m[1] != "Skill":
             rows[m[1]] = m[2]

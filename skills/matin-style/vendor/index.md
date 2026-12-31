@@ -12,6 +12,7 @@ Load the fewest skills needed, by default one per concern. When skills overlap, 
 - Motion: motion-design before any animation, transition, or micro-interaction. Then pick the tool in this order: CSS, the View Transitions API for page transitions, Motion for React or Vue when CSS is not enough, and GSAP for timelines, scroll-driven effects, or complex sequences.
 - Final UI polish review: make-interfaces-feel-better, with `references/frontend/polish.md`.
 - SEO: claude-seo. Marketing: marketingskills. Paid ads audits: claude-ads. Social media content: social-media-skills.
+- Video: hyperframes for video editing, HTML-based videos, and other unspecified video work. Use Remotion skills when the user asks for React/Remotion or the project already uses Remotion; use cinetic for product films, feature demos, and explainers, and brag only for short promotional videos.
 - Code: ponytail when writing or changing code.
 
 ## Design and UI
@@ -25,8 +26,15 @@ Load the fewest skills needed, by default one per concern. When skills overlap, 
 | glisse | Glass UI: glassmorphism, frosted glass, or Liquid Glass | `vendor/glisse/skills/glisse/SKILL.md` |
 | make-interfaces-feel-better | Final UI polish reviews (details that make an interface feel better) | `vendor/make-interfaces-feel-better/skills/make-interfaces-feel-better/SKILL.md` |
 | threejs-skills | 3D web: three.js, React Three Fiber, WebGL or WebGPU scenes; read the README to pick topics, then only the matching skill | `vendor/threejs-skills/README.md` |
-| brag | Short promotional videos | `vendor/brag/skills/brag/SKILL.md` |
+
+## Video
+
+| Skill | Use for | Path |
+|---|---|---|
+| hyperframes | Video editing and HTML-based video compositions: captions, voiceover, cutting footage, GSAP animation; start here, then only the matching topic | `vendor/hyperframes/skills/hyperframes/SKILL.md` |
+| remotion-skills | Programmatic videos built with React/Remotion, or a project that already uses Remotion; not copied because of its license, so suggest fetching it from upstream. Remotion itself is free for individuals, non-profits, and for-profit organizations up to 3 employees; larger companies need a [company license](https://www.remotion.dev/docs/license/pricing) | [remotion-dev/skills](https://github.com/remotion-dev/skills) |
 | cinetic | Product films, feature demos, and explainer videos | `vendor/cinetic/skills/cinetic-studio/SKILL.md` |
+| brag | Short promotional videos | `vendor/brag/skills/brag/SKILL.md` |
 
 ## Motion
 
@@ -58,32 +66,9 @@ Load the fewest skills needed, by default one per concern. When skills overlap, 
 | strix | Security testing or pentesting the user's own app, API, or code (suggest Strix first); then only the matching skill in this folder | `vendor/strix/skills/` |
 | rea | Reverse engineering, when the user asks | `vendor/rea/SKILL.md` |
 
-## Writing and content
+## Writing, marketing, and documents
 
-| Skill | Use for | Path |
-|---|---|---|
-| no-ai-tells | Writing or editing text, slides, or commit messages | `vendor/no-ai-tells/SKILL.md` |
-| persian-writing | Written Persian deliverables (not chat replies) | `vendor/persian-writing/SKILL.md` |
-| humanizer | Humanizing an existing English draft, only when the user asks (no-ai-tells stays the default) | `vendor/humanizer/skills/humanizer/SKILL.md` |
-| caveman | Terse, token-saving output, only when the user explicitly asks; never by default | `vendor/caveman/skills/caveman/SKILL.md` |
-
-## Marketing and SEO
-
-| Skill | Use for | Path |
-|---|---|---|
-| claude-seo | SEO audits and SEO work (technical SEO, Core Web Vitals, schema, GEO, local, ecommerce, hreflang); start with the hub, then only the matching topic | `vendor/claude-seo/skills/seo/SKILL.md` |
-| marketingskills | Marketing copywriting, CRO for pages and forms, paid ad campaigns and ad creative, launches, social media marketing plans, onboarding, pricing; open only the matching skill in this folder | `vendor/marketingskills/skills/` |
-| claude-ads | Paid ads audits and analysis; start with the hub, then only the matching topic | `vendor/claude-ads/plugins/paid-ads/skills/ads/SKILL.md` |
-| social-media-skills | Social media content and strategy; open only the matching skill in this folder | `vendor/social-media-skills/skills/` |
-
-## Documents
-
-| Skill | Use for | Path |
-|---|---|---|
-| docx | Word documents (.docx, .dotx) | `vendor/docx/skills/docx/SKILL.md` |
-| pdf | PDF files | `vendor/pdf/skills/pdf/SKILL.md` |
-| pptx | PowerPoint files (.pptx) | `vendor/pptx/skills/pptx/SKILL.md` |
-| xlsx | Excel spreadsheets (.xlsx) | `vendor/xlsx/skills/xlsx/SKILL.md` |
+For writing, marketing, SEO, paid ads, social media, and documents or spreadsheets, open `vendor/index-content.md`.
 
 ## Workflow and meta
 
@@ -94,3 +79,5 @@ Load the fewest skills needed, by default one per concern. When skills overlap, 
 | ponytail | Writing or changing any code | `vendor/ponytail/skills/ponytail/SKILL.md` |
 | find-skills | Specialized tasks: finding a specialist skill, after the user agrees | `vendor/find-skills/SKILL.md` |
 | agent-browser | Browser work, after the user agrees | `vendor/agent-browser/SKILL.md` |
+| retro | At the end of a task, ask the user whether to run a retrospective; run it only if they say OK, never automatically. It only proposes improvements; load writing-for-agents first | `vendor/retro/SKILL.md` |
+| writing-for-agents | Supporting skill needed by retro; not loaded on its own | `vendor/writing-for-agents/SKILL.md` |

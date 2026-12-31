@@ -83,8 +83,13 @@ Each folder in `vendor/` contains the upstream text, its license, and an `UPSTRE
 | social-media-skills | [charlie947/social-media-skills](https://github.com/charlie947/social-media-skills) | [069809d](https://github.com/charlie947/social-media-skills/tree/069809d9f43c5062218085a76e01a68ca1803536) | [MIT](skills/matin-style/vendor/social-media-skills/LICENSE) | Social media content and strategy |
 | humanizer | [blader/humanizer](https://github.com/blader/humanizer) | [4440bf2](https://github.com/blader/humanizer/tree/4440bf266fc1958ed52729e830c0c9139f6dbfc3) | [MIT](skills/matin-style/vendor/humanizer/LICENSE) | Humanizing an existing English draft, only when asked |
 | caveman | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | [95227c7](https://github.com/JuliusBrussee/caveman/tree/95227c7c981aa64e97c2398cb3d704e2612fe4b7) | [Apache-2.0](skills/matin-style/vendor/caveman/LICENSE) | Terse, token-saving output, only when explicitly asked |
+| hyperframes | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | [55c9292](https://github.com/heygen-com/hyperframes/tree/55c9292a833dfe36bfc8c906b252c5450185b479) | [Apache-2.0](skills/matin-style/vendor/hyperframes/LICENSE) | Video editing and HTML-based video compositions |
+| retro | [mattpocock/skills](https://github.com/mattpocock/skills) | [558baad](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581) | [MIT](skills/matin-style/vendor/retro/LICENSE) | Retrospective at the end of a task, only when the user agrees |
+| writing-for-agents | [mattpocock/skills](https://github.com/mattpocock/skills) | [558baad](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581) | [MIT](skills/matin-style/vendor/writing-for-agents/LICENSE) | Needed by retro |
 
 [no-ai-tells](skills/matin-style/vendor/no-ai-tells/SKILL.md) is my own skill for removing AI tells from text, slides, and commits.
+
+[Remotion skills](https://github.com/remotion-dev/skills) are linked, not copied, because their [license](https://www.remotion.dev/docs/license/pricing) is restrictive.
 
 Heavy assets such as images, fonts, videos, and audio were not copied; get them from the upstream repository if needed.
 

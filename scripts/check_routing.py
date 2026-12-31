@@ -60,7 +60,7 @@ while queue:
     if page.is_dir():
         continue
     # Do not follow links inside vendored upstream skills.
-    if vendor in page.parents and page != (vendor / "index.md").resolve():
+    if vendor in page.parents and not (page.parent == vendor and page.suffix == ".md"):
         continue
     for link, line in links_with_lines(page):
         target = resolve(page, link)
