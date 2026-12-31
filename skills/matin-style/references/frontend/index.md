@@ -35,3 +35,4 @@ Read this file for any frontend task, then only the topic files the task needs.
 - Never remove the focus ring; restyle it if needed, using `:focus-visible`. Why: keyboard users must always see where they are.
 - Never let anything cause horizontal scrolling on any screen size. Why: sideways scroll on mobile feels broken.
 - Size full-screen sections with `svh` (or `dvh`), not `vh`. Why: `vh` is cut off by mobile browser toolbars.
+- Hide UI the user has no permission to use (menu items, buttons, pages, fields) instead of showing it disabled, and always enforce the same permissions on the server. Why: users see only what they can actually do, and hiding is never the only protection.
