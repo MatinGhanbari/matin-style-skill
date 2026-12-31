@@ -220,5 +220,6 @@ The upstream NOTICE file is retained at [skills/matin-style/vendor/caveman/NOTIC
 
 ## no-ai-tells
 
-- Source: Matin Ghanbari's own skill (local copy), no external upstream. See [skills/matin-style/vendor/no-ai-tells/UPSTREAM.md](skills/matin-style/vendor/no-ai-tells/UPSTREAM.md).
-- License: MIT, the license of this repository, see [skills/matin-style/vendor/no-ai-tells/LICENSE](skills/matin-style/vendor/no-ai-tells/LICENSE).
+- Source: [MatinGhanbari/no-ai-tells-skill](https://github.com/MatinGhanbari/no-ai-tells-skill) at [v1.0.0](https://github.com/MatinGhanbari/no-ai-tells-skill/tree/v1.0.0) ([eb69e34](https://github.com/MatinGhanbari/no-ai-tells-skill/tree/eb69e34ff2d8f2d18c38a52ec1e6e50c0ad2f447)). See [skills/matin-style/vendor/no-ai-tells/UPSTREAM.md](skills/matin-style/vendor/no-ai-tells/UPSTREAM.md).
+- Copyright (c) 2026 Matin Ghanbari
+- License: MIT, see [skills/matin-style/vendor/no-ai-tells/LICENSE](skills/matin-style/vendor/no-ai-tells/LICENSE).

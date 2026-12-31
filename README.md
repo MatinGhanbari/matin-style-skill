@@ -83,8 +83,7 @@ Each folder in `vendor/` contains the upstream text, its license, and an `UPSTRE
 | social-media-skills | [charlie947/social-media-skills](https://github.com/charlie947/social-media-skills) | [069809d](https://github.com/charlie947/social-media-skills/tree/069809d9f43c5062218085a76e01a68ca1803536) | [MIT](skills/matin-style/vendor/social-media-skills/LICENSE) | Social media content and strategy |
 | humanizer | [blader/humanizer](https://github.com/blader/humanizer) | [4440bf2](https://github.com/blader/humanizer/tree/4440bf266fc1958ed52729e830c0c9139f6dbfc3) | [MIT](skills/matin-style/vendor/humanizer/LICENSE) | Humanizing an existing English draft, only when asked |
 | caveman | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | [95227c7](https://github.com/JuliusBrussee/caveman/tree/95227c7c981aa64e97c2398cb3d704e2612fe4b7) | [Apache-2.0](skills/matin-style/vendor/caveman/LICENSE) | Terse, token-saving output, only when explicitly asked |
-
-[no-ai-tells](skills/matin-style/vendor/no-ai-tells/SKILL.md) is my own skill for removing AI tells from text, slides, and commits.
+| [no-ai-tells](skills/matin-style/vendor/no-ai-tells/SKILL.md) | [MatinGhanbari/no-ai-tells-skill](https://github.com/MatinGhanbari/no-ai-tells-skill) | v1.0.0 | [MIT](skills/matin-style/vendor/no-ai-tells/LICENSE) | Removing AI tells from text, slides, and commits |
 
 Heavy assets such as images, fonts, videos, and audio were not copied; get them from the upstream repository if needed.
 
