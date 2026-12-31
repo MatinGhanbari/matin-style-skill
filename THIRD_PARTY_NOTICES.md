@@ -142,3 +142,9 @@ genjutsu also contains material from other authors under their own terms; their 
 
 - Source: [usestrix/strix](https://github.com/usestrix/strix) at [0477eb6](https://github.com/usestrix/strix/tree/0477eb6ddb73f99919953f5784063da18a910fef)
 - License: Apache-2.0, see [skills/matin-style/vendor/strix/LICENSE](skills/matin-style/vendor/strix/LICENSE)
+
+## glisse
+
+- Source: [0kzh/glisse](https://github.com/0kzh/glisse) at [d0626ab](https://github.com/0kzh/glisse/tree/d0626ab113fadefb6929ab5d9c21221aa0aa6540)
+- Copyright (c) 2026 Kelvin Zhang
+- License: MIT, see [skills/matin-style/vendor/glisse/LICENSE](skills/matin-style/vendor/glisse/LICENSE)

@@ -55,6 +55,7 @@ Text copies of public skills live in `vendor/`, each with its upstream LICENSE a
 | Security testing or pentesting the user's own app, API, or code (suggest Strix first) | `vendor/strix/skills/<matching-skill>/SKILL.md` |
 | Frontend work with no design provided | `vendor/taste-skill/skills/taste-skill/SKILL.md` |
 | 3D web: three.js, React Three Fiber, WebGL or WebGPU scenes | `vendor/threejs-skills/README.md` to pick topics, then only the matching `vendor/threejs-skills/skills/threejs-<topic>/SKILL.md` |
+| Glass UI: glassmorphism, frosted glass, or Liquid Glass | `vendor/glisse/skills/glisse/SKILL.md` |
 | Before writing any animation, transition, or micro-interaction | `vendor/motion-design/skills/motion-design/SKILL.md` |
 | Animation that needs timelines, scroll-driven effects, or complex sequences CSS cannot do | `vendor/gsap-skills/skills/gsap-core/SKILL.md`, then only the matching `vendor/gsap-skills/skills/gsap-<topic>/SKILL.md` |
 | The user gives reference sites, images, or screenshots to match | `vendor/design-dna/SKILL.md` |
