@@ -52,6 +52,7 @@ Text copies of public skills live in `vendor/`, each with its upstream LICENSE a
 | React or Next.js code | `vendor/vercel-react-best-practices/SKILL.md` |
 | Promotional or launch videos | `vendor/brag/skills/brag/SKILL.md` |
 | Frontend work with no design provided | `vendor/taste-skill/skills/taste-skill/SKILL.md` |
+| 3D web: three.js, React Three Fiber, WebGL or WebGPU scenes | `vendor/threejs-skills/README.md` to pick topics, then only the matching `vendor/threejs-skills/skills/threejs-<topic>/SKILL.md` |
 
 Where a vendored skill conflicts with matin-style, matin-style wins. For example: ask one question at a time, never push or deploy without OK, and never rebase or force push.
 

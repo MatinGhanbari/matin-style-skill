@@ -63,6 +63,7 @@ Each folder in `vendor/` contains the upstream text, its license, and an `UPSTRE
 | rea | [morluto/rea](https://github.com/morluto/rea) | [ec47190](https://github.com/morluto/rea/tree/ec47190da03da0f7022cb23c2f8bcf3c95c120a9) | [MIT](skills/matin-style/vendor/rea/LICENSE) | Reverse engineering (needs the REA tool) |
 | brag | [latent-spaces/brag](https://github.com/latent-spaces/brag) | [51a7c5a](https://github.com/latent-spaces/brag/tree/51a7c5adb8d8dbd766882b12aa35dd167dfa358f) | [MIT](skills/matin-style/vendor/brag/LICENSE) | Promotional or launch videos |
 | taste-skill | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | [033b4aa](https://github.com/Leonxlnx/taste-skill/tree/033b4aa63209158a6a8dd90c8a20bc2e782efbca) | [MIT](skills/matin-style/vendor/taste-skill/LICENSE) | Frontend work when no design is provided |
+| threejs-skills | [cloudai-x/threejs-skills](https://github.com/cloudai-x/threejs-skills) | [9dd1234](https://github.com/cloudai-x/threejs-skills/tree/9dd1234d3a3bbc23be6d0d46bce63c2962b940c6) | [MIT](skills/matin-style/vendor/threejs-skills/LICENSE) | 3D web with three.js and React Three Fiber |
 
 [no-ai-tells](skills/matin-style/vendor/no-ai-tells/SKILL.md) is my own skill for removing AI tells from text, slides, and commits.
 

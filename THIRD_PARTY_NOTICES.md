@@ -99,3 +99,9 @@ The music is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/
 - License: MIT, see [skills/matin-style/vendor/taste-skill/LICENSE](skills/matin-style/vendor/taste-skill/LICENSE)
 
 taste-skill also contains material from other authors under their own terms. Their license and credit files remain alongside the copied files, including the [three.js license](skills/matin-style/vendor/taste-skill/skills/taste-skill/assets/three/vendor/LICENSE) (MIT, Copyright © 2010-2024 three.js authors).
+
+## threejs-skills
+
+- Source: [cloudai-x/threejs-skills](https://github.com/cloudai-x/threejs-skills) at [9dd1234](https://github.com/cloudai-x/threejs-skills/tree/9dd1234d3a3bbc23be6d0d46bce63c2962b940c6)
+- Copyright (c) 2026 CloudAI-X
+- License: MIT, see [skills/matin-style/vendor/threejs-skills/LICENSE](skills/matin-style/vendor/threejs-skills/LICENSE)
