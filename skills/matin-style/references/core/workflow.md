@@ -10,6 +10,9 @@
 - Reuse existing, good-quality code, components, or tools instead of building them from scratch. A new dependency still needs the user's OK. Why: proven work is faster and safer than a rewrite.
 - Always keep code clean, tidy, and principled, and write it with ponytail (`vendor/ponytail`): solve the whole task with the least new code. Why: small, clear code is easier to read, review, and maintain.
 - For a multi-step task, always plan first, then execute. Why: a plan catches wrong turns before any work is done.
+- Persist each plan and its pending, in-progress, and completed work so it can resume after interruption. Why: interrupted work can continue without starting over.
+- Own an assigned task end to end: do it yourself unless real external coordination, specialized knowledge, or access requires a teammate. When delegating, give complete subtasks and avoid intermediate status requests. Why: one owner stays accountable for the result and the work does not fragment.
+- For an external long-running event, schedule one visible one-time check at a sensible time several minutes later instead of polling repeatedly. Why: frequent polling wastes work while a timed check still happens when needed.
 - Before starting a task, ask about its scope and goal in your questions, so you can choose the best-fitting architecture. Why: the right design depends on what the work is really for.
 - Before writing new code, ask whether to use TDD, and say it uses more tokens but gives better results. If the user agrees, follow tdd (`vendor/tdd`); otherwise do not force test-first, even where superpowers says to. Why: TDD costs more, so the user decides.
 - When improving an existing codebase, use improve-codebase-architecture (`vendor/improve-codebase-architecture`). Why: it finds the changes that make the design deeper and easier to work with.
