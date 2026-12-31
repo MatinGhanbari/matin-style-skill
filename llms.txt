@@ -1,0 +1,30 @@
+# Matin Style
+
+> An Agent Skill with Matin's engineering preferences for AI coding agents. A small router loads only the rules and vendored skills a task needs.
+
+The skill lives in `skills/matin-style/`. `SKILL.md` is the router: it always reads the core rules, then the area index for the task, and opens the vendored-skill index only when the task might need one vendored skill. Install with `npx skills add MatinGhanbari/matin-style-skill`.
+
+## Start here
+
+- [README](https://github.com/MatinGhanbari/matin-style-skill/blob/main/README.md): What the skill contains, install steps, and a before/after demo
+- [README in Persian](https://github.com/MatinGhanbari/matin-style-skill/blob/main/README.fa.md): Persian version of the README
+- [INSTALL.md](https://github.com/MatinGhanbari/matin-style-skill/blob/main/INSTALL.md): Per-agent install, update and uninstall commands
+- [INSTALL_PROMPT.md](https://github.com/MatinGhanbari/matin-style-skill/blob/main/INSTALL_PROMPT.md): Prompt that lets a coding agent install the skill itself
+
+## Skill files
+
+- [SKILL.md](https://github.com/MatinGhanbari/matin-style-skill/blob/main/skills/matin-style/SKILL.md): Router; read this first
+- [Core index](https://github.com/MatinGhanbari/matin-style-skill/blob/main/skills/matin-style/references/core/index.md): Communication, Git, testing, security, code, workflow
+- [Frontend index](https://github.com/MatinGhanbari/matin-style-skill/blob/main/skills/matin-style/references/frontend/index.md): UI, design, performance, polish
+- [Backend index](https://github.com/MatinGhanbari/matin-style-skill/blob/main/skills/matin-style/references/backend/index.md): Services, APIs, databases, .NET
+- [Mobile index](https://github.com/MatinGhanbari/matin-style-skill/blob/main/skills/matin-style/references/mobile/index.md): Native and cross-platform apps
+- [DevOps index](https://github.com/MatinGhanbari/matin-style-skill/blob/main/skills/matin-style/references/devops/index.md): CI/CD, deploys, containers, infrastructure
+- [Presentation index](https://github.com/MatinGhanbari/matin-style-skill/blob/main/skills/matin-style/references/presentation/index.md): Slides, PDF decks, architecture diagrams
+- [Vendored skills index](https://github.com/MatinGhanbari/matin-style-skill/blob/main/skills/matin-style/vendor/index.md): When to load each vendored skill, and the default skill per area
+- [Vendored skills index: writing, marketing, documents](https://github.com/MatinGhanbari/matin-style-skill/blob/main/skills/matin-style/vendor/index-content.md): Routes for writing, marketing, SEO, ads, social content and documents
+
+## Reference
+
+- [SKILLS.md](https://github.com/MatinGhanbari/matin-style-skill/blob/main/SKILLS.md): Third-party skills with upstream repository, pinned commit and license
+- [adding-rules.md](https://github.com/MatinGhanbari/matin-style-skill/blob/main/skills/matin-style/references/meta/adding-rules.md): How to add or change a rule
+- [THIRD_PARTY_NOTICES.md](https://github.com/MatinGhanbari/matin-style-skill/blob/main/THIRD_PARTY_NOTICES.md): Licenses of vendored skills

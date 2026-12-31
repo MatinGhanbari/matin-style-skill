@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing | Sample SaaS</title>
+<meta name="description" content="Compare three plans for a sample SaaS product: Starter, Team and Business, with monthly or yearly billing.">
+<meta property="og:title" content="Pricing | Sample SaaS">
+<meta property="og:description" content="Compare three plans: Starter, Team and Business, with monthly or yearly billing.">
+<meta property="og:type" content="website">
+<style>
+  :root {
+    color-scheme: light dark;
+    --hue: 255;
+    --bg: oklch(0.985 0.004 var(--hue));
+    --surface: oklch(0.965 0.006 var(--hue));
+    --ink: oklch(0.22 0.02 var(--hue));
+    --muted: oklch(0.46 0.02 var(--hue));
+    --line: oklch(0.89 0.01 var(--hue));
+    --accent: oklch(0.5 0.14 255);
+    --accent-ink: oklch(0.99 0 0);
+    --accent-soft: oklch(0.95 0.025 255);
+    --focus: oklch(0.55 0.16 255);
+    --radius: 10px;
+    --radius-inner: 6px;
+    font-family: "Segoe UI", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: oklch(0.19 0.012 var(--hue));
+      --surface: oklch(0.23 0.014 var(--hue));
+      --ink: oklch(0.95 0.006 var(--hue));
+      --muted: oklch(0.74 0.015 var(--hue));
+      --line: oklch(0.32 0.015 var(--hue));
+      --accent: oklch(0.72 0.12 255);
+      --accent-ink: oklch(0.18 0.02 255);
+      --accent-soft: oklch(0.27 0.04 255);
+      --focus: oklch(0.78 0.12 255);
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.5; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .wrap { max-width: 1120px; margin-inline: auto; padding-inline: 32px; }
+
+  header { border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { font-weight: 650; font-size: 17px; text-decoration: none; }
+  nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; font-size: 15px; }
+  nav a { text-decoration: none; color: var(--muted); }
+  nav a[aria-current] { color: var(--ink); font-weight: 600; }
+  @media (hover: hover) { nav a:hover { color: var(--ink); } }
+
+  .intro { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 32px; padding-block: 56px 36px; }
+  h1 { margin: 0 0 12px; font-size: 44px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 650; text-wrap: balance; max-width: 18ch; }
+  .lead { margin: 0; color: var(--muted); font-size: 18px; max-width: 60ch; text-wrap: pretty; }
+
+  .billing { border: 1px solid var(--line); border-radius: var(--radius); padding: 4px; margin: 0; display: inline-flex; gap: 2px; background: var(--surface); }
+  .billing legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .billing label { position: relative; padding: 8px 16px; border-radius: var(--radius-inner); font-size: 15px; cursor: pointer; color: var(--muted); white-space: nowrap; }
+  .billing input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .billing input:checked + span { color: var(--ink); font-weight: 600; }
+  .billing label:has(input:checked) { background: var(--bg); box-shadow: 0 0 0 1px var(--line); }
+  .billing input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 6px; border-radius: 2px; }
+  .save { color: var(--accent); font-weight: 600; }
+
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+  .plan { padding: 32px 32px 36px; display: flex; flex-direction: column; }
+  .plan + .plan { border-inline-start: 1px solid var(--line); }
+  .plan.featured { background: var(--accent-soft); }
+  .plan-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  h2 { margin: 0; font-size: 20px; font-weight: 650; }
+  .flag { font-size: 13px; font-weight: 600; color: var(--accent); }
+  .for { margin: 6px 0 24px; color: var(--muted); font-size: 15px; min-height: 3em; text-wrap: pretty; }
+  .price { display: flex; align-items: baseline; gap: 6px; font-variant-numeric: tabular-nums; }
+  .price b { font-size: 48px; font-weight: 650; letter-spacing: -0.02em; line-height: 1; }
+  .price span { color: var(--muted); font-size: 15px; }
+  .billed { margin: 8px 0 24px; color: var(--muted); font-size: 14px; min-height: 1.5em; }
+  .btn { display: inline-flex; justify-content: center; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap; transition: transform 120ms ease-out, background-color 120ms ease-out; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn:active { transform: scale(0.97); }
+  @media (hover: hover) {
+    .btn:hover { background: var(--surface); }
+    .btn.primary:hover { background: oklch(from var(--accent) calc(l - 0.05) c h); }
+  }
+  .features { list-style: none; margin: 28px 0 0; padding: 24px 0 0; border-top: 1px solid var(--line); display: grid; gap: 12px; font-size: 15px; }
+  .features li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; align-items: start; }
+  .features svg { width: 18px; height: 18px; margin-top: 2px; color: var(--accent); }
+  .features .from { display: block; color: var(--muted); font-size: 14px; }
+
+  .compare { padding-block: 64px 24px; }
+  .compare h2 { font-size: 26px; margin-bottom: 20px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+  caption { text-align: start; color: var(--muted); margin-bottom: 12px; }
+  th, td { text-align: start; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  thead th { font-weight: 650; border-bottom: 1px solid var(--ink); }
+  tbody th { font-weight: 500; }
+  td.featured, th.featured { background: var(--accent-soft); }
+
+  .note { padding-block: 24px 56px; color: var(--muted); font-size: 14px; }
+  .yearly { display: none; }
+  body:has(#yearly:checked) .monthly { display: none; }
+  body:has(#yearly:checked) .yearly { display: inline; }
+
+  @media (max-width: 860px) {
+    .intro { grid-template-columns: 1fr; align-items: start; }
+    .plans { grid-template-columns: 1fr; }
+    .plan + .plan { border-inline-start: 0; border-top: 1px solid var(--line); }
+    .for { min-height: 0; }
+    h1 { font-size: 36px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:active { transform: none; } }
+</style>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#">Sample SaaS</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#">Product</a></li>
+          <li><a href="#" aria-current="page">Pricing</a></li>
+          <li><a href="#">Docs</a></li>
+          <li><a href="#">Sign in</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <h1 id="title">Pay per workspace, not per feature</h1>
+        <p class="lead">Every plan includes the core app. Higher plans add more seats, storage and admin controls. Switch or cancel at any time.</p>
+      </div>
+      <fieldset class="billing">
+        <legend>Billing period</legend>
+        <label><input type="radio" name="billing" id="monthly" checked><span>Monthly</span></label>
+        <label><input type="radio" name="billing" id="yearly"><span>Yearly, <span class="save">2 months free</span></span></label>
+      </fieldset>
+    </section>
+
+    <section class="plans" aria-label="Plans">
+      <article class="plan">
+        <div class="plan-head"><h2>Starter</h2></div>
+        <p class="for">For one person trying the product on a small project.</p>
+        <p class="price"><b><span class="monthly">$0</span><span class="yearly">$0</span></b><span>per month</span></p>
+        <p class="billed">Free, no card needed</p>
+        <a class="btn" href="#">Start for free</a>
+        <ul class="features">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>1 seat</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>3 projects</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>1 GB storage</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Community support</li>
+        </ul>
+      </article>
+
+      <article class="plan featured" aria-labelledby="team">
+        <div class="plan-head"><h2 id="team">Team</h2><span class="flag">Most teams pick this</span></div>
+        <p class="for">For small teams that share projects and need roles.</p>
+        <p class="price"><b><span class="monthly">$12</span><span class="yearly">$10</span></b><span>per seat / month</span></p>
+        <p class="billed"><span class="monthly">Billed monthly</span><span class="yearly">Billed yearly at $120 per seat</span></p>
+        <a class="btn primary" href="#">Start a 14-day trial</a>
+        <ul class="features">
+          <li class="from">Everything in Starter, plus</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Up to 25 seats</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Unlimited projects</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>100 GB storage</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Roles and permissions</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Email support</li>
+        </ul>
+      </article>
+
+      <article class="plan">
+        <div class="plan-head"><h2>Business</h2></div>
+        <p class="for">For companies that need single sign-on, audit logs and a contract.</p>
+        <p class="price"><b><span class="monthly">$24</span><span class="yearly">$20</span></b><span>per seat / month</span></p>
+        <p class="billed"><span class="monthly">Billed monthly</span><span class="yearly">Billed yearly at $240 per seat</span></p>
+        <a class="btn" href="#">Talk to sales</a>
+        <ul class="features">
+          <li class="from">Everything in Team, plus</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Unlimited seats</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>1 TB storage</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>SAML single sign-on</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Audit log</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Priority support</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title">Compare plans</h2>
+      <table>
+        <caption>Limits and features for each plan.</caption>
+        <thead>
+          <tr><th scope="col">Feature</th><th scope="col">Starter</th><th scope="col" class="featured">Team</th><th scope="col">Business</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Seats</th><td>1</td><td class="featured">Up to 25</td><td>Unlimited</td></tr>
+          <tr><th scope="row">Projects</th><td>3</td><td class="featured">Unlimited</td><td>Unlimited</td></tr>
+          <tr><th scope="row">Storage</th><td>1 GB</td><td class="featured">100 GB</td><td>1 TB</td></tr>
+          <tr><th scope="row">Roles and permissions</th><td>No</td><td class="featured">Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">SAML single sign-on</th><td>No</td><td class="featured">No</td><td>Yes</td></tr>
+          <tr><th scope="row">Audit log</th><td>No</td><td class="featured">No</td><td>Yes</td></tr>
+          <tr><th scope="row">Support</th><td>Community</td><td class="featured">Email</td><td>Priority</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <p class="note">Sample page for a demo. Plan names, prices and features are placeholders, not a real offer.</p>
+  </main>
+</body>
+</html>

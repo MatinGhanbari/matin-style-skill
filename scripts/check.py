@@ -143,6 +143,8 @@ for f in root.rglob("*"):
     if is_vendored(f):
         continue
     data = f.read_bytes()
+    if b"\x00" in data:
+        continue  # binary file such as a PNG
     if data.startswith(b"\xef\xbb\xbf"):
         errors.append(f"{rel(f)}: has a UTF-8 BOM")
     if b"\r\n" in data:
