@@ -71,6 +71,7 @@ Each folder in `vendor/` contains the upstream text, its license, and an `UPSTRE
 | cinetic | [Leonxlnx/cinetic](https://github.com/Leonxlnx/cinetic) | [07e41b2](https://github.com/Leonxlnx/cinetic/tree/07e41b240ad41e3831732b2257e491882b6c4ef3) | [MIT](skills/matin-style/vendor/cinetic/LICENSE) | Product films, feature demos, explainers |
 | strix | [usestrix/strix](https://github.com/usestrix/strix) | [0477eb6](https://github.com/usestrix/strix/tree/0477eb6ddb73f99919953f5784063da18a910fef) | [Apache-2.0](skills/matin-style/vendor/strix/LICENSE) | Security testing (needs the Strix CLI) |
 | glisse | [0kzh/glisse](https://github.com/0kzh/glisse) | [d0626ab](https://github.com/0kzh/glisse/tree/d0626ab113fadefb6929ab5d9c21221aa0aa6540) | [MIT](skills/matin-style/vendor/glisse/LICENSE) | Glass and Liquid Glass UI |
+| claude-seo | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | [63e1a59](https://github.com/AgriciDaniel/claude-seo/tree/63e1a5905c709e2149f0143d6c29b67892baa140) | [MIT](skills/matin-style/vendor/claude-seo/LICENSE) | SEO audits and SEO work |
 
 [no-ai-tells](skills/matin-style/vendor/no-ai-tells/SKILL.md) is my own skill for removing AI tells from text, slides, and commits.
 

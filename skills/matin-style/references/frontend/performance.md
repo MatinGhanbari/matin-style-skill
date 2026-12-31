@@ -5,6 +5,8 @@
 - Give every image explicit `width` and `height` (or `aspect-ratio`), serve modern formats (AVIF or WebP), and lazy-load images below the fold. Why: the layout does not shift while loading, and pages load faster.
 - Load web fonts with `font-display: swap`, preload the main font files, and serve subsets with only the glyphs needed. Why: text shows immediately and font downloads stay small.
 - Debounce search and typeahead inputs, and cancel stale requests (for example with `AbortController`). Why: fewer requests, and old responses never overwrite newer results.
+- Throttle scroll and resize handlers. Why: these events fire very often, and running them every time makes the page sluggish.
+- Use event delegation (one listener on a common parent) for many similar elements. Why: fewer listeners use less memory and also handle newly added elements.
 - Code-split routes and lazy-load heavy components. Why: the first page loads only what it needs.
 - Virtualize very long lists so only the visible rows are rendered. Why: thousands of DOM nodes make scrolling and typing slow.
 - Prefetch likely next pages or data on hover or when links come into view. Why: navigation feels instant.

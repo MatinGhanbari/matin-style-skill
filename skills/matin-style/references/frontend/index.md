@@ -6,6 +6,7 @@ Read this file for any frontend task, then only the topic files the task needs.
 |---|---|
 | Visual design, styling, animation, icons, themes, component libraries | `design.md` |
 | Page speed, assets, loading, large lists | `performance.md` |
+| SEO audits and SEO work (technical SEO, Core Web Vitals, schema, GEO, local, ecommerce, hreflang) | `../../vendor/claude-seo/skills/seo/SKILL.md` |
 
 ## All frontends
 

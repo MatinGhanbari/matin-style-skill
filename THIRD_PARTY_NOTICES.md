@@ -148,3 +148,9 @@ genjutsu also contains material from other authors under their own terms; their 
 - Source: [0kzh/glisse](https://github.com/0kzh/glisse) at [d0626ab](https://github.com/0kzh/glisse/tree/d0626ab113fadefb6929ab5d9c21221aa0aa6540)
 - Copyright (c) 2026 Kelvin Zhang
 - License: MIT, see [skills/matin-style/vendor/glisse/LICENSE](skills/matin-style/vendor/glisse/LICENSE)
+
+## claude-seo
+
+- Source: [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) at [63e1a59](https://github.com/AgriciDaniel/claude-seo/tree/63e1a5905c709e2149f0143d6c29b67892baa140)
+- Copyright (c) 2026 agricidaniel
+- License: MIT, see [skills/matin-style/vendor/claude-seo/LICENSE](skills/matin-style/vendor/claude-seo/LICENSE)
