@@ -131,3 +131,14 @@ taste-skill also contains material from other authors under their own terms. The
 - License: MIT, see [skills/matin-style/vendor/genjutsu/LICENSE](skills/matin-style/vendor/genjutsu/LICENSE)
 
 genjutsu also contains material from other authors under their own terms; their license files remain alongside the copied files (for example `skills/_jutsu/ui-ux-pro-max/LICENSE-upstream.txt`).
+
+## cinetic
+
+- Source: [Leonxlnx/cinetic](https://github.com/Leonxlnx/cinetic) at [07e41b2](https://github.com/Leonxlnx/cinetic/tree/07e41b240ad41e3831732b2257e491882b6c4ef3)
+- Copyright (c) 2026 Leonxlnx
+- License: MIT, see [skills/matin-style/vendor/cinetic/LICENSE](skills/matin-style/vendor/cinetic/LICENSE)
+
+## strix
+
+- Source: [usestrix/strix](https://github.com/usestrix/strix) at [0477eb6](https://github.com/usestrix/strix/tree/0477eb6ddb73f99919953f5784063da18a910fef)
+- License: Apache-2.0, see [skills/matin-style/vendor/strix/LICENSE](skills/matin-style/vendor/strix/LICENSE)

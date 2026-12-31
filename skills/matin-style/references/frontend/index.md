@@ -31,3 +31,7 @@ Read this file for any frontend task, then only the topic files the task needs.
 - Use semantic HTML elements (`button`, `a`, `nav`, `main`, `label`), never a clickable `div`. Why: keyboards, screen readers, and search engines understand the page for free.
 - Show dates in the user's locale and calendar (for example the Solar Hijri calendar for Persian), while storing them in a standard format. Why: users read dates in the calendar they actually use.
 - In every React project, whether designing or reviewing, evaluate the layered `App`, `Pages`, `Widgets`, `Features`, `Entities`, and `Shared` structure as one folder-layout option, and give a reasoned opinion on how well it fits the project's size, complexity, and current structure. Why: the right layering depends on the project, and this option is worth weighing before choosing a layout.
+- Give every public page Open Graph and social meta tags with a preview image. Why: shared links show a proper title, description, and image.
+- Never remove the focus ring; restyle it if needed, using `:focus-visible`. Why: keyboard users must always see where they are.
+- Never let anything cause horizontal scrolling on any screen size. Why: sideways scroll on mobile feels broken.
+- Size full-screen sections with `svh` (or `dvh`), not `vh`. Why: `vh` is cut off by mobile browser toolbars.

@@ -15,3 +15,16 @@
 - Respect `prefers-reduced-motion`: when the user has reduced motion turned on, shorten or turn off animations and parallax. Why: motion can cause discomfort, and the user's system setting comes first.
 - Follow the system light or dark theme by default (`prefers-color-scheme`), and persist the user's own choice once they pick one. Why: the site matches the user's setting without asking, and their choice sticks.
 - Keep text color contrast at WCAG AA or better (4.5:1 for normal text, 3:1 for large text). Why: text stays readable for everyone, in every theme.
+- Align elements to as few shared edges as possible. Why: fewer alignment lines look calmer and more intentional.
+- Keep animations and video at 24 fps or more. Why: lower frame rates look choppy.
+- Derive all grays and shades from one hue. Why: neutrals that share a hue look cohesive instead of muddy.
+- Keep button labels on one line; never let them wrap. Why: wrapped buttons look broken.
+- Use eased gradients (several color stops along an easing curve) instead of plain two-stop gradients. Why: removes hard edges and banding.
+- Use a monospace font with a slashed zero for code. Why: `0` and `O` are never confused.
+- When overlapping elements fade, fade the group (opacity on the parent), not each element. Why: overlaps do not show through each other mid-fade.
+- Make highlighted and important items clearly stand out from the rest. Why: emphasis that barely differs is not emphasis.
+- Use the project's design system tokens (color, spacing, type, radius, shadow) instead of ad-hoc values. Why: the UI stays consistent and easy to change.
+- Avoid thin font weights at small sizes. Why: thin small text is hard to read, especially on low-density screens.
+- Express urgency in words, not only with red. Why: color alone is missed by color-blind users and is ambiguous.
+- On colored backgrounds, tint shadows with that background's hue instead of using gray. Why: gray shadows look dirty on color.
+- Hang quotation marks outside the text edge (`hanging-punctuation` or a negative indent). Why: the text block keeps a clean edge.

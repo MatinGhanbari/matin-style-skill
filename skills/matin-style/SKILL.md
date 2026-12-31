@@ -50,7 +50,9 @@ Text copies of public skills live in `vendor/`, each with its upstream LICENSE a
 | Reverse engineering | `vendor/rea/SKILL.md` |
 | All frontend work | `vendor/frontend-design/SKILL.md` |
 | React or Next.js code | `vendor/vercel-react-best-practices/SKILL.md` |
-| Promotional or launch videos | `vendor/brag/skills/brag/SKILL.md` |
+| Short promotional videos | `vendor/brag/skills/brag/SKILL.md` |
+| Product films, feature demos, and explainer videos | `vendor/cinetic/skills/cinetic-studio/SKILL.md` |
+| Security testing or pentesting the user's own app, API, or code (suggest Strix first) | `vendor/strix/skills/<matching-skill>/SKILL.md` |
 | Frontend work with no design provided | `vendor/taste-skill/skills/taste-skill/SKILL.md` |
 | 3D web: three.js, React Three Fiber, WebGL or WebGPU scenes | `vendor/threejs-skills/README.md` to pick topics, then only the matching `vendor/threejs-skills/skills/threejs-<topic>/SKILL.md` |
 | Before writing any animation, transition, or micro-interaction | `vendor/motion-design/skills/motion-design/SKILL.md` |
