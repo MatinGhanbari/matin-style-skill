@@ -21,3 +21,7 @@ If you cannot tell which one you are in, ask.
 9. Routes to vendored skills go in `vendor/index.md` or its linked area indexes, one row per skill in its area table, not in `SKILL.md`. A new vendored skill also needs a LICENSE file and an UPSTREAM file in its folder, and an entry in the third-party notices at the repository root.
 10. Run `python scripts/check.py` from the repository root. It also runs the routing tests in `tests/routing.json`, and checks the 100-line limit, vendored license and upstream files, `vendor/index.md` rows, links, BOM, and CRLF.
 11. Show the user the diff.
+
+## Releasing no-ai-tells
+
+Make changes in [no-ai-tells-skill](https://github.com/MatinGhanbari/no-ai-tells-skill). Bump its VERSION file and CHANGELOG.md, commit, push, create and push a matching `vX.Y.Z` tag, and publish a GitHub release. Then copy the released skill folder and LICENSE into `vendor/no-ai-tells/`, update its UPSTREAM.md, the README table, and the third-party notices, and run the checks.

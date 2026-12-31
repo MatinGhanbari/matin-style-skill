@@ -86,8 +86,7 @@ Each folder in `vendor/` contains the upstream text, its license, and an `UPSTRE
 | hyperframes | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | [55c9292](https://github.com/heygen-com/hyperframes/tree/55c9292a833dfe36bfc8c906b252c5450185b479) | [Apache-2.0](skills/matin-style/vendor/hyperframes/LICENSE) | Video editing and HTML-based video compositions |
 | retro | [mattpocock/skills](https://github.com/mattpocock/skills) | [558baad](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581) | [MIT](skills/matin-style/vendor/retro/LICENSE) | Retrospective at the end of a task, only when the user agrees |
 | writing-for-agents | [mattpocock/skills](https://github.com/mattpocock/skills) | [558baad](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581) | [MIT](skills/matin-style/vendor/writing-for-agents/LICENSE) | Needed by retro |
-
-[no-ai-tells](skills/matin-style/vendor/no-ai-tells/SKILL.md) is my own skill for removing AI tells from text, slides, and commits.
+| [no-ai-tells](skills/matin-style/vendor/no-ai-tells/SKILL.md) | [MatinGhanbari/no-ai-tells-skill](https://github.com/MatinGhanbari/no-ai-tells-skill) | v1.0.0 | [MIT](skills/matin-style/vendor/no-ai-tells/LICENSE) | Removing AI tells from text, slides, and commits |
 
 [Remotion skills](https://github.com/remotion-dev/skills) are linked, not copied, because their [license](https://www.remotion.dev/docs/license/pricing) is restrictive.
 
