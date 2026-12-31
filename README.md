@@ -29,7 +29,7 @@ Per-agent commands (Claude Code, Cursor, Codex), Windows, updating and uninstall
 - "Build this page, matin style."
 - "Add to matin style: ..."
 
-The agent always reads the core rules, then only the frontend, backend, or DevOps rules the task needs.
+The agent always reads the core rules, then only the frontend, backend, DevOps, or presentation rules the task needs.
 
 ## What's inside
 
@@ -40,6 +40,7 @@ The agent always reads the core rules, then only the frontend, backend, or DevOp
 | [Backend](skills/matin-style/references/backend/index.md) | Services, logging, config; [APIs](skills/matin-style/references/backend/api.md), [databases](skills/matin-style/references/backend/database.md), [.NET](skills/matin-style/references/backend/dotnet.md) |
 | [Mobile](skills/matin-style/references/mobile/index.md) | Native and cross-platform apps |
 | [DevOps](skills/matin-style/references/devops/index.md) | CI/CD, deploys, containers, infrastructure |
+| [Presentation](skills/matin-style/references/presentation/index.md) | Slides, PDF reveal decks, architecture diagrams |
 
 ## Third-party skills
 
