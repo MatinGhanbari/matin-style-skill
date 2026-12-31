@@ -47,3 +47,9 @@
 - Align elements optically, by eye, when pixel alignment looks off (for example icons in buttons or play triangles). Why: what matters is how it looks, not the numbers.
 - When the user asks for a glass design (glassmorphism, frosted glass, Liquid Glass), use Glisse (`glisse` for React, `glisse-vue` for Vue) and its components before building glass by hand. Why: it renders real refraction and frosting smoothly in Chrome and Safari.
   Docs: https://glisse.kelvinzhang.ca
+- Chunk information into small groups (Miller's law), for example card numbers in groups of four or long forms split into steps. Why: people hold only a few items in mind at once.
+- Accept input in any reasonable format and normalize it, while always outputting one standard format (Postel's law). Why: users are not punished for spaces, dashes, or Persian versus Latin digits.
+  Example: accept `0912 345 6789`, `09123456789`, and `۰۹۱۲۳۴۵۶۷۸۹` as the same phone number.
+- Follow familiar conventions, and break them only with a clear reason (Jakob's law). Why: users expect a site to work like the other sites they already use.
+- Place frequent actions closest and most visible, and move rare ones into menus. Why: the most-used paths should cost the least effort.
+- Make hit areas larger than the visible element where it helps (for example with padding or a pseudo-element), without changing how it looks. Why: small icons and links become easy to hit.
