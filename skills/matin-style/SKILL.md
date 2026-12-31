@@ -53,6 +53,10 @@ Text copies of public skills live in `vendor/`, each with its upstream LICENSE a
 | Promotional or launch videos | `vendor/brag/skills/brag/SKILL.md` |
 | Frontend work with no design provided | `vendor/taste-skill/skills/taste-skill/SKILL.md` |
 | 3D web: three.js, React Three Fiber, WebGL or WebGPU scenes | `vendor/threejs-skills/README.md` to pick topics, then only the matching `vendor/threejs-skills/skills/threejs-<topic>/SKILL.md` |
+| Before writing any animation, transition, or micro-interaction | `vendor/motion-design/skills/motion-design/SKILL.md` |
+| Animation that needs timelines, scroll-driven effects, or complex sequences CSS cannot do | `vendor/gsap-skills/skills/gsap-core/SKILL.md`, then only the matching `vendor/gsap-skills/skills/gsap-<topic>/SKILL.md` |
+| The user gives reference sites, images, or screenshots to match | `vendor/design-dna/SKILL.md` |
+| Building a whole site from scratch or a full redesign, after the user agrees | `vendor/genjutsu/skills/bunshin/SKILL.md` |
 
 Where a vendored skill conflicts with matin-style, matin-style wins. For example: ask one question at a time, never push or deploy without OK, and never rebase or force push.
 

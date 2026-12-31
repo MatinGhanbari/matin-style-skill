@@ -105,3 +105,29 @@ taste-skill also contains material from other authors under their own terms. The
 - Source: [cloudai-x/threejs-skills](https://github.com/cloudai-x/threejs-skills) at [9dd1234](https://github.com/cloudai-x/threejs-skills/tree/9dd1234d3a3bbc23be6d0d46bce63c2962b940c6)
 - Copyright (c) 2026 CloudAI-X
 - License: MIT, see [skills/matin-style/vendor/threejs-skills/LICENSE](skills/matin-style/vendor/threejs-skills/LICENSE)
+
+## gsap-skills
+
+- Source: [greensock/gsap-skills](https://github.com/greensock/gsap-skills) at [aed9cfd](https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760)
+- Copyright (c) 2026 GreenSock
+- License: MIT, see [skills/matin-style/vendor/gsap-skills/LICENSE](skills/matin-style/vendor/gsap-skills/LICENSE)
+
+## design-dna
+
+- Source: [zanwei/design-dna](https://github.com/zanwei/design-dna) at [593e39b](https://github.com/zanwei/design-dna/tree/593e39bc9e3652734653bd75544a333d7d43615e)
+- Copyright (c) 2026 the design-dna authors
+- License: MIT, see [skills/matin-style/vendor/design-dna/LICENSE](skills/matin-style/vendor/design-dna/LICENSE)
+
+## motion-design
+
+- Source: [lottiefiles/motion-design-skill](https://github.com/lottiefiles/motion-design-skill) at [d77a9fc](https://github.com/lottiefiles/motion-design-skill/tree/d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb)
+- Copyright (c) 2025 LottieFiles
+- License: MIT, see [skills/matin-style/vendor/motion-design/LICENSE](skills/matin-style/vendor/motion-design/LICENSE)
+
+## genjutsu
+
+- Source: [athevon/genjutsu](https://github.com/athevon/genjutsu) at [f42b9ab](https://github.com/athevon/genjutsu/tree/f42b9ab8bfe094df825a4c2d11def049ee9cd8a6)
+- Copyright (c) 2026 Adrien Thevon
+- License: MIT, see [skills/matin-style/vendor/genjutsu/LICENSE](skills/matin-style/vendor/genjutsu/LICENSE)
+
+genjutsu also contains material from other authors under their own terms; their license files remain alongside the copied files (for example `skills/_jutsu/ui-ux-pro-max/LICENSE-upstream.txt`).
